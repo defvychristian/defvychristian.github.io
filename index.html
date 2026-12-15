@@ -5659,6 +5659,7 @@ function trText(node){
         v = t.replace(' jam',' hrs');
       } else return;
     }
+    if(v===t) return;
     if(!orig.has(node)) orig.set(node, raw);
     node.nodeValue = raw.replace(t, v);
   } else if(orig.has(node)){
