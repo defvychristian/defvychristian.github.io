@@ -72,13 +72,6 @@
     .brand small{font-size:.56rem;letter-spacing:.02em}
     .icon-btn{width:38px;height:38px}
   }
-  .topnav{display:flex;gap:4px;order:3;flex-basis:100%;flex-wrap:wrap;padding-bottom:2px}
-  .topnav::-webkit-scrollbar{display:none}
-  .topnav a{text-decoration:none;font-weight:600;font-size:.9rem;padding:8px 14px;border-radius:999px;color:var(--ink-2);white-space:nowrap;border:1px solid transparent}
-  .topnav a:hover{background:var(--surface-2);color:var(--ink)}
-  .topnav a.active{background:var(--deep);color:var(--lime);border-color:var(--deep)}
-  [data-theme="dark"] .topnav a.active{background:var(--lime);color:var(--deep);border-color:var(--lime)}
-  @media(min-width:900px){.topnav{order:0;flex-basis:auto;overflow:visible;padding-bottom:0}}
   /* ---------- multi-page ---------- */
   [data-page]{display:none}
   [data-page].page-active{display:block;animation:pageIn .38s ease both}
@@ -493,14 +486,6 @@
       <span class="brand-mark"><svg><use href="#i-sprout"/></svg></span>
       <span><b>BUMDesa</b><small>Badan Usaha Milik Desa</small></span>
     </a>
-    <nav class="topnav" aria-label="Menu halaman">
-      <a href="#beranda" data-goto="beranda">Beranda</a>
-      <a href="#pesta" data-goto="pesta">Pesta</a>
-      <a href="#toko" data-goto="toko">Toko</a>
-      <a href="#posdes" data-goto="posdes">Posdes</a>
-      <a href="#jagung" data-goto="jagung">Jagung</a>
-      <a href="#info" data-goto="info">Info</a>
-    </nav>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap/terang"><svg><use href="#i-moon"/></svg></button>
     <button class="icon-btn cart-btn" id="cartBtn" type="button" aria-label="Buka daftar pesanan saya">
       <svg><use href="#i-bag"/></svg><span class="cart-count" id="cartCount">0</span>
