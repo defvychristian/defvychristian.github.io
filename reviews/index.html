@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Customer reviews, satisfaction results and ratings for AI Automation System & Website Development Services." />
+<link rel="icon" href="data:," />
+<title>AI Automation System &amp; Website Development Services — Customer Reviews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#060807; --bg2:#0b0e0a; --panel:#0e120d; --panel2:#12170f;
+    --line:rgba(255,255,255,.09); --line2:rgba(166,255,0,.28);
+    --ink:#f4f7ef; --muted:#a7b09e; --faint:#6f7a68;
+    --neon:#a6ff00; --neon-dim:rgba(166,255,0,.12);
+    --amber:#ffc531; --danger:#ff7a6b;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--neon);color:#0a0f05}
+  a{color:inherit}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--neon);outline-offset:3px;border-radius:6px}
+
+  /* ---------- backdrop ---------- */
+  .backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(720px 420px at 85% -5%, rgba(166,255,0,.13), transparent 62%),
+      radial-gradient(560px 380px at -10% 32%, rgba(166,255,0,.05), transparent 60%),
+      linear-gradient(180deg,#080a07 0%,var(--bg) 420px);
+  }
+  .backdrop::after{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 640px);
+            mask-image:linear-gradient(180deg,#000 0%,transparent 640px);
+  }
+
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  @media(min-width:760px){.wrap{width:min(1120px,100% - 64px)}}
+
+  /* ---------- top strip ---------- */
+  .topstrip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 0}
+  .brand{display:flex;align-items:center;gap:11px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .brand .mark{width:34px;height:34px;flex:none;border:1px solid var(--line2);border-radius:10px;display:grid;place-items:center;background:var(--neon-dim)}
+  .brand .mark svg{width:18px;height:18px;fill:var(--neon)}
+  .brand b{color:var(--ink);font-weight:700}
+  .top-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;
+    background:var(--neon);color:#0c1204;font-weight:800;font-size:14px;text-decoration:none;border:0;transition:transform .18s ease,box-shadow .18s ease}
+  .top-cta:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(166,255,0,.28)}
+  @media(max-width:520px){.brand span.long{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 8px;position:relative}
+  .hero-ghost{position:absolute;top:6px;right:-8px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+    font-size:clamp(84px,17vw,190px);line-height:.9;letter-spacing:.01em;color:transparent;
+    -webkit-text-stroke:1px rgba(255,255,255,.07);pointer-events:none;user-select:none}
+  .status-pill{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;
+    background:rgba(166,255,0,.06);font-size:13px;font-weight:700;color:#d9ffb0}
+  .status-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 0 rgba(166,255,0,.5);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(166,255,0,.45)}70%{box-shadow:0 0 0 9px rgba(166,255,0,0)}100%{box-shadow:0 0 0 0 rgba(166,255,0,0)}}
+  h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.015em;
+     font-size:clamp(38px,7.4vw,76px);line-height:1.02;margin:22px 0 0;max-width:13.5ch;position:relative}
+  h1 .hl{color:var(--neon)}
+  h1 .thin{display:block;font-weight:500;color:var(--muted);font-size:.52em;letter-spacing:0;margin-top:14px;line-height:1.15}
+  .lede{margin:22px 0 0;max-width:56ch;color:var(--muted);font-size:clamp(16px,2.2vw,18.5px);line-height:1.65}
+  .lede b{color:var(--ink)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 24px;border-radius:999px;
+    font-weight:800;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn-primary{background:var(--neon);color:#0c1204}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(166,255,0,.3)}
+  .btn-ghost{background:rgba(255,255,255,.03);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--line2);transform:translateY(-2px)}
+
+  /* ---------- summary panel ---------- */
+  .summary{margin-top:46px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(160deg,var(--panel2),var(--panel) 55%);
+    padding:26px;position:relative;overflow:hidden}
+  .summary::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:.55}
+  .summary-grid{display:grid;gap:28px}
+  @media(min-width:860px){.summary-grid{grid-template-columns:300px 1fr 1fr;align-items:center}}
+  .score-label{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .score-big{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+  .score-big .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:76px;line-height:1;letter-spacing:-.02em}
+  .score-big .of{color:var(--faint);font-weight:700;font-size:20px}
+  .stars{display:inline-flex;gap:3px}
+  .stars svg{width:22px;height:22px;fill:none;stroke:#3d4636;stroke-width:1.6}
+  .stars svg.on{fill:var(--amber);stroke:var(--amber)}
+  .stars.small svg{width:17px;height:17px}
+  .score-note{margin:12px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:30ch}
+  .score-note b{color:var(--neon)}
+
+  .breakdown{display:grid;gap:9px}
+  .bd-row{display:grid;grid-template-columns:34px 1fr 40px;align-items:center;gap:12px;font-size:13.5px;color:var(--muted);font-weight:700}
+  .bd-row .lab{display:flex;align-items:center;gap:4px}
+  .bd-row .lab svg{width:13px;height:13px;fill:var(--amber)}
+  .bd-track{height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+  .bd-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7ed400,var(--neon));transition:width .7s cubic-bezier(.22,1,.36,1)}
+  .bd-count{text-align:right;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--faint)}
+
+  .sat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sat{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(255,255,255,.02)}
+  .sat .v{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:30px;line-height:1;color:var(--ink)}
+  .sat .v em{font-style:normal;color:var(--neon)}
+  .sat .k{margin-top:7px;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.4}
+  .sat .track{height:5px;border-radius:99px;background:rgba(255,255,255,.07);margin-top:12px;overflow:hidden}
+  .sat .fill{height:100%;width:0;background:var(--neon);border-radius:99px;transition:width .7s cubic-bezier(.22,1,.36,1)}
+
+  /* ---------- sections ---------- */
+  section.block{padding:64px 0 0}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+  h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.01em;font-size:clamp(28px,4.6vw,42px);line-height:1.08;margin:0}
+  h2 .hl{color:var(--neon)}
+  .sec-sub{margin:10px 0 0;color:var(--muted);font-size:15.5px;line-height:1.6;max-width:58ch}
+
+  /* featured slot */
+  .featured{border:1.5px dashed rgba(166,255,0,.4);border-radius:26px;padding:30px 26px;position:relative;
+    background:radial-gradient(520px 260px at 12% 0%,rgba(166,255,0,.09),transparent 65%),var(--panel)}
+  @media(min-width:760px){.featured{padding:40px}}
+  .featured .quote-mark{font-family:"Bricolage Grotesque",sans-serif;font-size:84px;line-height:.6;color:var(--neon);opacity:.9;display:block;height:40px}
+  .featured blockquote{margin:14px 0 0;font-family:"Bricolage Grotesque",sans-serif;font-weight:500;
+    font-size:clamp(22px,3.6vw,34px);line-height:1.3;letter-spacing:-.01em;max-width:26ch}
+  .featured blockquote .ph{color:var(--faint)}
+  .featured .who{display:flex;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+  .avatar{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;
+    background:var(--neon-dim);border:1px dashed var(--line2);color:var(--neon)}
+  .avatar.solid{border-style:solid;background:var(--neon);color:#0c1204}
+  .who .name{font-weight:800;font-size:16px}
+  .who .meta{color:var(--muted);font-size:13.5px;margin-top:2px}
+  .who .stars{margin-left:auto}
+  .tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .tag.neon{border-color:var(--line2);color:var(--neon);background:rgba(166,255,0,.06)}
+  .featured .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+
+  /* filters */
+  .filters{display:flex;gap:9px;flex-wrap:wrap}
+  .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);
+    color:var(--muted);font-weight:700;font-size:14px;transition:all .18s ease}
+  .chip:hover{border-color:var(--line2);color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--neon);border-color:var(--neon);color:#0c1204}
+
+  /* review wall */
+  .wall{display:grid;gap:16px;margin-top:22px}
+  @media(min-width:700px){.wall{grid-template-columns:1fr 1fr}}
+  @media(min-width:1020px){.wall{grid-template-columns:1fr 1fr 1fr}}
+  .card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:24px;
+    display:flex;flex-direction:column;gap:14px;transition:transform .2s ease,border-color .2s ease}
+  .card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.18)}
+  .card.slot{border-style:dashed;border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.012)}
+  .card.slot:hover{border-color:var(--line2)}
+  .card.fresh{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 18px 44px rgba(166,255,0,.14)}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .card .prompt{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);font-weight:700}
+  .card h3{margin:0;font-size:17.5px;line-height:1.4;font-weight:800;letter-spacing:-.005em}
+  .card.slot h3{color:var(--muted)}
+  .card p.body{margin:0;color:var(--muted);font-size:15px;line-height:1.65;flex:1}
+  .card p.body .ph{color:var(--faint);font-style:italic}
+  .result-line{display:flex;gap:9px;align-items:flex-start;border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .result-line svg{width:16px;height:16px;flex:none;margin-top:2px;stroke:var(--neon);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .result-line b{color:var(--ink)}
+  .card .who{margin-top:2px}
+  .card .who .avatar{width:44px;height:44px;font-size:16px}
+  .empty-note{display:none;border:1px dashed var(--line);border-radius:var(--radius);padding:34px 24px;text-align:center;color:var(--muted);font-size:15px;line-height:1.6}
+  .empty-note.show{display:block}
+  .empty-note b{color:var(--ink)}
+
+  /* how it works */
+  .how{display:grid;gap:14px}
+  @media(min-width:820px){.how{grid-template-columns:repeat(3,1fr)}}
+  .step{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--panel)}
+  .step .n{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;color:var(--neon);
+    width:38px;height:38px;border:1px solid var(--line2);border-radius:12px;display:grid;place-items:center;background:rgba(166,255,0,.06)}
+  .step h3{margin:16px 0 8px;font-size:17px;font-weight:800}
+  .step p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65}
+
+  /* ---------- form ---------- */
+  .form-shell{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--panel);display:grid}
+  @media(min-width:900px){.form-shell{grid-template-columns:5fr 7fr}}
+  .form-side{padding:30px 26px;background:
+      radial-gradient(420px 300px at 0% 0%,rgba(166,255,0,.16),transparent 65%),
+      linear-gradient(165deg,#131a0e,#0b0f09)}
+  @media(min-width:900px){.form-side{padding:40px 36px}}
+  .form-side h2{font-size:clamp(28px,4vw,38px)}
+  .form-side p{color:var(--muted);line-height:1.65;font-size:15.5px;margin:16px 0 0}
+  .form-side ul{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+  .form-side li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:#cfd8c4;line-height:1.55}
+  .form-side li svg{width:18px;height:18px;flex:none;margin-top:1px;stroke:var(--neon);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  form{padding:30px 26px;display:grid;gap:20px;align-content:start}
+  @media(min-width:900px){form{padding:40px 36px}}
+  .field{display:grid;gap:8px}
+  .field-row{display:grid;gap:20px}
+  @media(min-width:560px){.field-row{grid-template-columns:1fr 1fr}}
+  label{font-weight:800;font-size:14px}
+  label .opt{color:var(--faint);font-weight:600}
+  .hint{font-size:12.5px;color:var(--faint);line-height:1.5}
+  input[type="text"],select,textarea{
+    width:100%;min-height:52px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);
+    padding:13px 16px;font-size:16px;outline:none;transition:border-color .18s ease,background .18s ease}
+  textarea{min-height:128px;resize:vertical;line-height:1.6}
+  input::placeholder,textarea::placeholder{color:#59634f}
+  input:focus,select:focus,textarea:focus{border-color:var(--neon);background:rgba(166,255,0,.04)}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23a6ff00' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+  select option{background:#11160e;color:var(--ink)}
+  .rate-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .rate-stars{display:flex;gap:4px}
+  .rate-stars button{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);
+    display:grid;place-items:center;transition:all .15s ease;padding:0}
+  .rate-stars button svg{width:26px;height:26px;fill:none;stroke:#46523c;stroke-width:1.6;transition:all .15s ease}
+  .rate-stars button:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .rate-stars button.on{border-color:rgba(255,197,49,.55);background:rgba(255,197,49,.09)}
+  .rate-stars button.on svg{fill:var(--amber);stroke:var(--amber)}
+  .rate-word{font-weight:800;font-size:15px;color:var(--muted);min-height:22px}
+  .rate-word b{color:var(--amber)}
+  .char-count{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--faint);text-align:right}
+  .error{display:none;font-size:13.5px;font-weight:700;color:var(--danger);line-height:1.5}
+  .error.show{display:block}
+  .submit-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .submit-row .btn{flex:1;min-width:210px;border:0}
+  .btn-copy{background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--ink);display:none}
+  .btn-copy.show{display:inline-flex}
+  .btn-copy:hover{border-color:var(--line2)}
+  .success{display:none;border:1px solid var(--line2);background:rgba(166,255,0,.07);border-radius:16px;padding:18px 20px;
+    font-size:14.5px;line-height:1.6;color:#e4ffc4}
+  .success.show{display:block}
+  .success b{color:var(--neon)}
+
+  footer{margin-top:72px;border-top:1px solid var(--line);padding:30px 0 44px;
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;color:var(--faint);font-size:13.5px;line-height:1.6}
+  footer .fname{font-weight:800;color:var(--muted)}
+  footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:700;color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--neon)}
+
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:50;
+    background:#141b0e;border:1px solid var(--line2);color:var(--ink);font-weight:700;font-size:14px;
+    padding:14px 20px;border-radius:999px;box-shadow:0 18px 44px rgba(0,0,0,.55);transition:all .3s cubic-bezier(.22,1,.36,1);
+    max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  /* Sections render visible immediately — no scroll-gated reveal. */
+  .reveal{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .status-pill .dot{animation:none}
+    *{transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="topstrip">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.26 6.6.57-5 4.36 1.5 6.45L12 16.9 5.99 19.64l1.5-6.45-5-4.36 6.6-.57z"/></svg></span>
+      <span><b>Customer Reviews</b><span class="long"> &nbsp;·&nbsp; Ratings &amp; Results</span></span>
+    </div>
+    <a class="top-cta" href="#leave-review">Leave a review</a>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-ghost" aria-hidden="true">REVIEWS</div>
+    <span class="status-pill"><span class="dot" aria-hidden="true"></span>Review wall is open — first stories land here</span>
+    <h1>AI Automation System <span class="hl">&amp;</span> Website Development Services
+      <span class="thin">Customer reviews, satisfaction results &amp; ratings.</span>
+    </h1>
+    <p class="lede">One page, one job: <b>what customers say after the system goes live.</b> Every rating, result and testimonial from our AI automation and website projects is collected here — in the customer&rsquo;s own words.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#leave-review">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26 6.6.57-5 4.36 1.5 6.45L12 16.9 5.99 19.64l1.5-6.45-5-4.36 6.6-.57z"/></svg>
+        Write your review
+      </a>
+      <a class="btn btn-ghost" href="#review-wall">See the review wall</a>
+    </div>
+
+    <!-- RATING SUMMARY -->
+    <div class="summary reveal" aria-label="Rating summary">
+      <div class="summary-grid">
+        <div>
+          <div class="score-label">Overall rating</div>
+          <div class="score-big"><span class="num" id="avgNum">—</span><span class="of">/ 5</span></div>
+          <div class="stars" id="avgStars" aria-hidden="true"></div>
+          <p class="score-note" id="avgNote"><b>No published reviews yet.</b> The first customer rating will set this score.</p>
+        </div>
+
+        <div>
+          <div class="score-label" style="margin-bottom:14px">Rating breakdown</div>
+          <div class="breakdown" id="breakdown"></div>
+        </div>
+
+        <div>
+          <div class="score-label" style="margin-bottom:14px">Satisfaction results</div>
+          <div class="sat-grid">
+            <div class="sat">
+              <div class="v" id="satOverall">—<em>%</em></div>
+              <div class="k">Overall satisfaction</div>
+              <div class="track"><div class="fill" id="satOverallFill"></div></div>
+            </div>
+            <div class="sat">
+              <div class="v" id="satFive">—<em>%</em></div>
+              <div class="k">5-star reviews</div>
+              <div class="track"><div class="fill" id="satFiveFill"></div></div>
+            </div>
+            <div class="sat">
+              <div class="v" id="satCount">0</div>
+              <div class="k">Reviews on this page</div>
+              <div class="track"><div class="fill" id="satCountFill"></div></div>
+            </div>
+            <div class="sat">
+              <div class="v" id="satLatest">—</div>
+              <div class="k">Latest rating given</div>
+              <div class="track"><div class="fill" id="satLatestFill"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURED -->
+  <section class="block reveal" aria-labelledby="featured-h">
+    <div class="sec-head">
+      <div>
+        <h2 id="featured-h">Featured <span class="hl">customer story</span></h2>
+        <p class="sec-sub">Reserved for the standout result — the project with the clearest before-and-after.</p>
+      </div>
+      <span class="tag neon" id="featuredTag">Slot reserved</span>
+    </div>
+
+    <article class="featured" id="featuredCard">
+      <div class="tags">
+        <span class="tag">Featured review</span>
+        <span class="tag" id="featuredService">Service type appears here</span>
+      </div>
+      <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+      <blockquote id="featuredQuote"><span class="ph">Your customer&rsquo;s best words go here — what was built, what changed, and why they&rsquo;d recommend it.</span></blockquote>
+      <div class="who">
+        <span class="avatar" id="featuredAvatar" aria-hidden="true">?</span>
+        <span>
+          <span class="name" id="featuredName">Customer name</span>
+          <span class="meta" id="featuredMeta" style="display:block">Business name · City</span>
+        </span>
+        <span class="stars" id="featuredStars" aria-hidden="true"></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- REVIEW WALL -->
+  <section class="block" id="review-wall" aria-labelledby="wall-h">
+    <div class="sec-head reveal">
+      <div>
+        <h2 id="wall-h">The review <span class="hl">wall</span></h2>
+        <p class="sec-sub">Slots are ready and waiting for real customer words. Nothing here is dressed up as a testimonial until a customer actually says it.</p>
+      </div>
+    </div>
+
+    <div class="filters reveal" role="group" aria-label="Filter reviews">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All reviews</button>
+      <button type="button" class="chip" data-filter="five" aria-pressed="false">5-star only</button>
+      <button type="button" class="chip" data-filter="automation" aria-pressed="false">AI Automation</button>
+      <button type="button" class="chip" data-filter="website" aria-pressed="false">Websites</button>
+      <button type="button" class="chip" data-filter="slot" aria-pressed="false">Open slots</button>
+    </div>
+
+    <div class="wall" id="wall">
+      <!-- Placeholder slots: clearly marked, replaced by real reviews -->
+      <article class="card slot" data-kind="slot" data-service="automation" data-stars="0">
+        <div class="card-top"><span class="prompt">Review slot 01</span><span class="tag">Sample slot</span></div>
+        <div class="stars small" data-stars-render="0" aria-hidden="true"></div>
+        <h3>Your customer review here</h3>
+        <p class="body"><span class="ph">[The customer&rsquo;s words about the automation system — what it handles for them now, and what it replaced.]</span></p>
+        <div class="result-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 15c3-2 5 1 8-1s5 1 8-1V4c-3 2-5-1-8 1S7 4 4 6"/></svg>
+          <span><b>Result:</b> <span class="ph">hours saved / faster replies — the measurable outcome</span></span>
+        </div>
+        <div class="who">
+          <span class="avatar" aria-hidden="true">?</span>
+          <span><span class="name">Customer name</span><span class="meta" style="display:block">Business · AI Automation System</span></span>
+        </div>
+      </article>
+
+      <article class="card slot" data-kind="slot" data-service="website" data-stars="0">
+        <div class="card-top"><span class="prompt">Review slot 02</span><span class="tag">Sample slot</span></div>
+        <div class="stars small" data-stars-render="0" aria-hidden="true"></div>
+        <h3>Your customer review here</h3>
+        <p class="body"><span class="ph">[The customer&rsquo;s words about their new website — how it looks, how customers respond, how easy it is to run.]</span></p>
+        <div class="result-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 15c3-2 5 1 8-1s5 1 8-1V4c-3 2-5-1-8 1S7 4 4 6"/></svg>
+          <span><b>Result:</b> <span class="ph">more enquiries / bookings / orders after launch</span></span>
+        </div>
+        <div class="who">
+          <span class="avatar" aria-hidden="true">?</span>
+          <span><span class="name">Customer name</span><span class="meta" style="display:block">Business · Website Development</span></span>
+        </div>
+      </article>
+
+      <article class="card slot" data-kind="slot" data-service="automation" data-stars="0">
+        <div class="card-top"><span class="prompt">Review slot 03</span><span class="tag">Sample slot</span></div>
+        <div class="stars small" data-stars-render="0" aria-hidden="true"></div>
+        <h3>Your customer review here</h3>
+        <p class="body"><span class="ph">[The customer&rsquo;s words about speed and communication — how the build went, revisions, and handover.]</span></p>
+        <div class="result-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 15c3-2 5 1 8-1s5 1 8-1V4c-3 2-5-1-8 1S7 4 4 6"/></svg>
+          <span><b>Result:</b> <span class="ph">delivered in X days, live and working</span></span>
+        </div>
+        <div class="who">
+          <span class="avatar" aria-hidden="true">?</span>
+          <span><span class="name">Customer name</span><span class="meta" style="display:block">Business · AI Automation System</span></span>
+        </div>
+      </article>
+
+      <article class="card slot" data-kind="slot" data-service="website" data-stars="0">
+        <div class="card-top"><span class="prompt">Review slot 04</span><span class="tag">Sample slot</span></div>
+        <div class="stars small" data-stars-render="0" aria-hidden="true"></div>
+        <h3>Your customer review here</h3>
+        <p class="body"><span class="ph">[The customer&rsquo;s words about design quality — the look, the feel, and how it represents their brand.]</span></p>
+        <div class="result-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 15c3-2 5 1 8-1s5 1 8-1V4c-3 2-5-1-8 1S7 4 4 6"/></svg>
+          <span><b>Result:</b> <span class="ph">brand finally looks as good as the work</span></span>
+        </div>
+        <div class="who">
+          <span class="avatar" aria-hidden="true">?</span>
+          <span><span class="name">Customer name</span><span class="meta" style="display:block">Business · Website Development</span></span>
+        </div>
+      </article>
+
+      <article class="card slot" data-kind="slot" data-service="both" data-stars="0">
+        <div class="card-top"><span class="prompt">Review slot 05</span><span class="tag">Sample slot</span></div>
+        <div class="stars small" data-stars-render="0" aria-hidden="true"></div>
+        <h3>Your customer review here</h3>
+        <p class="body"><span class="ph">[The customer&rsquo;s words about the full package — website plus automation working together as one system.]</span></p>
+        <div class="result-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 15c3-2 5 1 8-1s5 1 8-1V4c-3 2-5-1-8 1S7 4 4 6"/></svg>
+          <span><b>Result:</b> <span class="ph">leads captured and followed up automatically</span></span>
+        </div>
+        <div class="who">
+          <span class="avatar" aria-hidden="true">?</span>
+          <span><span class="name">Customer name</span><span class="meta" style="display:block">Business · System + Website</span></span>
+        </div>
+      </article>
+
+      <article class="card slot" data-kind="slot" data-service="both" data-stars="0">
+        <div class="card-top"><span class="prompt">Review slot 06</span><span class="tag">Sample slot</span></div>
+        <div class="stars small" data-stars-render="0" aria-hidden="true"></div>
+        <h3>Your customer review here</h3>
+        <p class="body"><span class="ph">[The customer&rsquo;s words about support after launch — fixes, updates, and help when they needed it.]</span></p>
+        <div class="result-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 15c3-2 5 1 8-1s5 1 8-1V4c-3 2-5-1-8 1S7 4 4 6"/></svg>
+          <span><b>Result:</b> <span class="ph">still supported, still improving</span></span>
+        </div>
+        <div class="who">
+          <span class="avatar" aria-hidden="true">?</span>
+          <span><span class="name">Customer name</span><span class="meta" style="display:block">Business · System + Website</span></span>
+        </div>
+      </article>
+    </div>
+
+    <div class="empty-note" id="emptyNote">
+      <b>Nothing under this filter yet.</b><br />The first matching customer review will appear here.
+    </div>
+  </section>
+
+  <!-- HOW SATISFACTION IS MEASURED -->
+  <section class="block reveal" aria-labelledby="how-h">
+    <div class="sec-head">
+      <div>
+        <h2 id="how-h">How satisfaction <span class="hl">is measured</span></h2>
+        <p class="sec-sub">Every published review carries the same three things, so results stay comparable.</p>
+      </div>
+    </div>
+    <div class="how">
+      <div class="step">
+        <span class="n">01</span>
+        <h3>A star rating</h3>
+        <p>1 to 5 stars for the whole experience — the build, the communication, and the result after launch.</p>
+      </div>
+      <div class="step">
+        <span class="n">02</span>
+        <h3>The result</h3>
+        <p>What actually changed for the business: time saved, faster replies, more enquiries, a website that finally converts.</p>
+      </div>
+      <div class="step">
+        <span class="n">03</span>
+        <h3>Their own words</h3>
+        <p>The testimonial as the customer wrote it, with their name and business — published with their permission.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAVE A REVIEW -->
+  <section class="block" id="leave-review" aria-labelledby="form-h">
+    <div class="form-shell reveal">
+      <div class="form-side">
+        <h2 id="form-h">Leave a <span class="hl">review</span></h2>
+        <p>Worked with us on an AI automation system or a website? Tell it like it was — the rating, the result, and what you&rsquo;d say to the next business owner.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Your review appears on the wall instantly, as a live preview.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Copy it with one tap and send it to us to publish it permanently.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Honest beats glowing — specific results help everyone.</li>
+        </ul>
+      </div>
+
+      <form id="reviewForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="fName">Your name</label>
+            <input type="text" id="fName" name="name" placeholder="e.g. Sarah" autocomplete="name" maxlength="60" />
+          </div>
+          <div class="field">
+            <label for="fBusiness">Business <span class="opt">(optional)</span></label>
+            <input type="text" id="fBusiness" name="business" placeholder="e.g. Bloom Studio" autocomplete="organization" maxlength="80" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fService">What did we build for you?</label>
+          <select id="fService" name="service">
+            <option value="automation">AI Automation System</option>
+            <option value="website">Website Development</option>
+            <option value="both">System + Website</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label id="rateLabel">Your rating</label>
+          <div class="rate-row">
+            <div class="rate-stars" id="rateStars" role="radiogroup" aria-labelledby="rateLabel"></div>
+            <span class="rate-word" id="rateWord">Tap a star</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fResult">The result <span class="opt">(optional)</span></label>
+          <input type="text" id="fResult" name="result" placeholder="e.g. Replies now go out in minutes, not hours" maxlength="120" />
+          <span class="hint">One line on what changed for your business.</span>
+        </div>
+
+        <div class="field">
+          <label for="fText">Your review</label>
+          <textarea id="fText" name="review" placeholder="What was built, how the process felt, and what you would tell another business owner…" maxlength="600"></textarea>
+          <span class="char-count"><span id="charNow">0</span> / 600</span>
+        </div>
+
+        <p class="error" id="formError" role="alert"></p>
+        <div class="success" id="formSuccess" role="status"></div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26 6.6.57-5 4.36 1.5 6.45L12 16.9 5.99 19.64l1.5-6.45-5-4.36 6.6-.57z"/></svg>
+            Add my review to the wall
+          </button>
+          <button type="button" class="btn btn-copy" id="copyBtn">Copy my review</button>
+        </div>
+        <p class="hint">Preview only: your review shows on this page in your browser session. Copy it and send it to us so we can publish it for good.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <span><span class="fname">AI Automation System &amp; Website Development Services</span><br />Customer reviews · Satisfaction results · Ratings</span>
+    <a href="#leave-review">Leave a review ↑</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.26 6.6.57-5 4.36 1.5 6.45L12 16.9 5.99 19.64l1.5-6.45-5-4.36 6.6-.57z"/></svg>';
+  var SERVICE_LABEL = { automation:"AI Automation System", website:"Website Development", both:"System + Website" };
+  var RATE_WORDS = ["","Not for us","Below expectations","It did the job","Really happy","Outstanding — would recommend"];
+
+  function starsHTML(n){
+    var out = "";
+    for (var i=1;i<=5;i++) out += STAR.replace("<svg", '<svg class="'+(i<=n?"on":"")+'"');
+    return out;
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* static star rows */
+  document.getElementById("avgStars").innerHTML = starsHTML(0);
+  document.getElementById("featuredStars").innerHTML = starsHTML(0);
+  var slotStars = document.querySelectorAll("[data-stars-render]");
+  for (var s=0;s<slotStars.length;s++) slotStars[s].innerHTML = starsHTML(0);
+
+  /* rating breakdown rows */
+  var breakdown = document.getElementById("breakdown");
+  var bdHTML = "";
+  for (var r=5;r>=1;r--){
+    bdHTML += '<div class="bd-row"><span class="lab">'+r+STAR+'</span>'
+      + '<span class="bd-track"><span class="bd-fill" id="bdFill'+r+'" style="display:block"></span></span>'
+      + '<span class="bd-count" id="bdCount'+r+'">0</span></div>';
+  }
+  breakdown.innerHTML = bdHTML;
+
+  /* ---------- state ---------- */
+  var reviews = [];        /* reviews submitted in this session */
+  var lastReviewText = ""; /* for the copy button */
+
+  function updateSummary(){
+    var n = reviews.length;
+    var avgNum = document.getElementById("avgNum");
+    var avgNote = document.getElementById("avgNote");
+    if (!n){
+      avgNum.textContent = "—";
+      document.getElementById("avgStars").innerHTML = starsHTML(0);
+      return;
+    }
+    var sum = 0, five = 0, counts = {1:0,2:0,3:0,4:0,5:0};
+    reviews.forEach(function(rv){ sum += rv.stars; counts[rv.stars]++; if (rv.stars===5) five++; });
+    var avg = sum / n;
+    avgNum.textContent = avg.toFixed(1);
+    document.getElementById("avgStars").innerHTML = starsHTML(Math.round(avg));
+    avgNote.innerHTML = "<b>" + n + (n===1?" review":" reviews") + " submitted on this page.</b> Send yours to us to make it permanent.";
+    for (var k=1;k<=5;k++){
+      document.getElementById("bdFill"+k).style.width = (counts[k]/n*100) + "%";
+      document.getElementById("bdCount"+k).textContent = counts[k];
+    }
+    var sat = Math.round(avg/5*100), fivePct = Math.round(five/n*100);
+    document.getElementById("satOverall").innerHTML = sat + "<em>%</em>";
+    document.getElementById("satOverallFill").style.width = sat + "%";
+    document.getElementById("satFive").innerHTML = fivePct + "<em>%</em>";
+    document.getElementById("satFiveFill").style.width = fivePct + "%";
+    document.getElementById("satCount").textContent = n;
+    document.getElementById("satCountFill").style.width = Math.min(100, n*20) + "%";
+    var latest = reviews[reviews.length-1].stars;
+    document.getElementById("satLatest").innerHTML = latest + "<em>★</em>";
+    document.getElementById("satLatestFill").style.width = (latest/5*100) + "%";
+  }
+
+  function updateFeatured(rv){
+    document.getElementById("featuredTag").textContent = "Latest submitted review";
+    document.getElementById("featuredService").textContent = SERVICE_LABEL[rv.service];
+    document.getElementById("featuredQuote").textContent = rv.text;
+    var av = document.getElementById("featuredAvatar");
+    av.textContent = rv.name.charAt(0).toUpperCase();
+    av.classList.add("solid");
+    document.getElementById("featuredName").textContent = rv.name;
+    document.getElementById("featuredMeta").textContent =
+      (rv.business ? rv.business + " · " : "") + SERVICE_LABEL[rv.service];
+    document.getElementById("featuredStars").innerHTML = starsHTML(rv.stars);
+  }
+
+  /* ---------- filters ---------- */
+  var wall = document.getElementById("wall");
+  var emptyNote = document.getElementById("emptyNote");
+  var chips = document.querySelectorAll(".chip");
+  var activeFilter = "all";
+
+  function applyFilter(){
+    var visible = 0;
+    var cards = wall.querySelectorAll(".card");
+    cards.forEach(function(card){
+      var kind = card.getAttribute("data-kind");
+      var service = card.getAttribute("data-service");
+      var stars = parseInt(card.getAttribute("data-stars"),10) || 0;
+      var show = true;
+      if (activeFilter === "five") show = stars === 5;
+      else if (activeFilter === "automation") show = service === "automation" || service === "both";
+      else if (activeFilter === "website") show = service === "website" || service === "both";
+      else if (activeFilter === "slot") show = kind === "slot";
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    emptyNote.classList.toggle("show", visible === 0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      chip.setAttribute("aria-pressed","true");
+      activeFilter = chip.getAttribute("data-filter");
+      applyFilter();
+    });
+  });
+
+  /* ---------- star rating input ---------- */
+  var rating = 0, hoverRating = 0;
+  var rateStars = document.getElementById("rateStars");
+  var rateWord = document.getElementById("rateWord");
+  var starBtns = [];
+  for (var i=1;i<=5;i++){
+    (function(n){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role","radio");
+      b.setAttribute("aria-checked","false");
+      b.setAttribute("aria-label", n + (n===1?" star":" stars"));
+      b.innerHTML = STAR;
+      b.addEventListener("click", function(){ rating = n; paintStars(); });
+      b.addEventListener("mouseenter", function(){ hoverRating = n; paintStars(); });
+      b.addEventListener("mouseleave", function(){ hoverRating = 0; paintStars(); });
+      b.addEventListener("focus", function(){ hoverRating = n; paintStars(); });
+      b.addEventListener("blur", function(){ hoverRating = 0; paintStars(); });
+      rateStars.appendChild(b);
+      starBtns.push(b);
+    })(i);
+  }
+  function paintStars(){
+    var shown = hoverRating || rating;
+    starBtns.forEach(function(b, idx){
+      b.classList.toggle("on", idx < shown);
+      b.setAttribute("aria-checked", (idx+1) === rating ? "true" : "false");
+    });
+    rateWord.innerHTML = shown
+      ? "<b>" + shown + "/5</b> — " + RATE_WORDS[shown]
+      : "Tap a star";
+  }
+
+  /* ---------- toast ---------- */
+  var toast = document.getElementById("toast"), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3400);
+  }
+
+  /* ---------- form ---------- */
+  var form = document.getElementById("reviewForm");
+  var fName = document.getElementById("fName");
+  var fBusiness = document.getElementById("fBusiness");
+  var fService = document.getElementById("fService");
+  var fResult = document.getElementById("fResult");
+  var fText = document.getElementById("fText");
+  var formError = document.getElementById("formError");
+  var formSuccess = document.getElementById("formSuccess");
+  var copyBtn = document.getElementById("copyBtn");
+
+  fText.addEventListener("input", function(){
+    document.getElementById("charNow").textContent = fText.value.length;
+  });
+
+  function headlineFor(text){
+    var clean = text.trim().replace(/\s+/g," ");
+    var first = clean.split(/(?<=[.!?])\s/)[0];
+    if (first.length > 72) first = first.slice(0,72).trim() + "…";
+    return first;
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = fName.value.trim();
+    var business = fBusiness.value.trim();
+    var service = fService.value;
+    var result = fResult.value.trim();
+    var text = fText.value.trim();
+
+    var problems = [];
+    if (!name) problems.push("your name");
+    if (!rating) problems.push("a star rating");
+    if (text.length < 10) problems.push("a few words about your experience (10+ characters)");
+    if (problems.length){
+      formError.textContent = "Almost there — please add " + problems.join(", ") + ".";
+      formError.classList.add("show");
+      formSuccess.classList.remove("show");
+      if (!name) fName.focus(); else if (!rating) starBtns[4].focus(); else fText.focus();
+      return;
+    }
+    formError.classList.remove("show");
+
+    var rv = { name:name, business:business, service:service, result:result, text:text, stars:rating };
+    reviews.push(rv);
+
+    var card = document.createElement("article");
+    card.className = "card fresh";
+    card.setAttribute("data-kind","review");
+    card.setAttribute("data-service", service);
+    card.setAttribute("data-stars", String(rating));
+    card.innerHTML =
+      '<div class="card-top"><span class="prompt">Just submitted</span><span class="tag neon">Preview</span></div>'
+      + '<div class="stars small" aria-label="Rated ' + rating + ' out of 5">' + starsHTML(rating) + '</div>'
+      + '<h3>' + esc(headlineFor(text)) + '</h3>'
+      + '<p class="body">' + esc(text) + '</p>'
+      + (result
+          ? '<div class="result-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 15c3-2 5 1 8-1s5 1 8-1V4c-3 2-5-1-8 1S7 4 4 6"/></svg><span><b>Result:</b> ' + esc(result) + '</span></div>'
+          : '')
+      + '<div class="who"><span class="avatar solid" aria-hidden="true">' + esc(name.charAt(0).toUpperCase()) + '</span>'
+      + '<span><span class="name">' + esc(name) + '</span>'
+      + '<span class="meta" style="display:block">' + esc((business ? business + " · " : "") + SERVICE_LABEL[service]) + '</span></span></div>';
+
+    wall.insertBefore(card, wall.firstChild);
+    updateSummary();
+    updateFeatured(rv);
+
+    /* reset filter so the new review is visible */
+    chips.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-filter")==="all" ? "true" : "false"); });
+    activeFilter = "all";
+    applyFilter();
+
+    lastReviewText =
+      "★".repeat(rating) + " (" + rating + "/5) — " + SERVICE_LABEL[service] + "\n"
+      + '"' + text + '"\n'
+      + (result ? "Result: " + result + "\n" : "")
+      + "— " + name + (business ? ", " + business : "");
+    copyBtn.classList.add("show");
+
+    formSuccess.innerHTML = "<b>Thank you, " + esc(name.split(" ")[0]) + ".</b> Your " + rating
+      + "-star review is live on the wall above as a preview. Tap <b>Copy my review</b> and send it to us to publish it permanently.";
+    formSuccess.classList.add("show");
+    showToast("Review added to the wall — thank you!");
+
+    setTimeout(function(){
+      card.scrollIntoView({ behavior:"smooth", block:"center" });
+    }, 450);
+    setTimeout(function(){ card.classList.remove("fresh"); }, 6000);
+
+    /* keep name/business for a possible second review, clear the rest */
+    fText.value = ""; fResult.value = "";
+    document.getElementById("charNow").textContent = "0";
+    rating = 0; hoverRating = 0; paintStars();
+  });
+
+  copyBtn.addEventListener("click", function(){
+    if (!lastReviewText) return;
+    function done(){ showToast("Review copied — send it to us to publish."); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastReviewText).then(done, function(){ fallbackCopy(); });
+    } else fallbackCopy();
+    function fallbackCopy(){
+      var ta = document.createElement("textarea");
+      ta.value = lastReviewText;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (err){ showToast("Copy failed — select your review text manually."); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  paintStars();
+  applyFilter();
+})();
+</script>
+</body>
+</html>
