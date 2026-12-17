@@ -100,6 +100,13 @@ section.block{padding:38px 0 10px}
 .drop img.preview{width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin-bottom:12px}
 .drop .hint{font-size:13px;color:var(--muted);margin:8px 0 0}
 .drop-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.drop.ref{border-style:solid;border-color:color-mix(in srgb,var(--emerald2) 55%,transparent)}
+.drop.ref .ref-empty{padding:8px 4px 2px}
+.drop.ref .ref-empty svg{width:34px;height:34px;color:var(--gold2);margin:0 auto 8px;display:block}
+.drop.ref img.preview{max-height:300px;object-fit:contain;background:var(--bg2)}
+.optional{color:var(--muted);font-weight:600;font-size:12.5px}
+.ref-remove{display:none}
+.ref-remove.on{display:inline-flex}
 .chip-row{display:flex;flex-wrap:wrap;gap:9px}
 .chip{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:11px 18px;font-weight:700;font-size:14px;min-height:44px}
 .chip[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:#eafff6}
@@ -381,7 +388,7 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
       <div class="sec-head">
         <span class="eyebrow">Demo AI</span>
         <h2>Coba sendiri: <em>kain jadi desain.</em></h2>
-        <p>Upload foto kain Anda atau pakai kain contoh, pilih model dan gayanya, lalu tekan Generate. AI live memproses kain itu saat itu juga — hasilnya mengikuti motif dan warna kain yang Anda upload.</p>
+        <p>Upload foto kain Anda atau pakai kain contoh, pilih model dan gayanya, lalu tekan Generate. Punya foto model baju impian? Upload juga sebagai referensi — hasilnya mengikuti model referensi itu, tapi motif dan warnanya dari kain Anda sendiri.</p>
         <span class="quota" id="quotaPill"><span class="dots" id="quotaDots"><i></i><i></i><i></i></span><span id="quotaText">Demo publik · 3× coba gratis</span></span>
         <p class="note" style="margin-top:10px">Batas ini khusus etalase publik agar jatah AI tidak habis oleh pengunjung iseng. Di Ruang Kerja owner, generate jauh lebih leluasa.</p>
       </div>
@@ -402,7 +409,26 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
             </div>
           </div>
 
-          <div class="step-label"><span class="n">2</span> Model baju</div>
+          <div class="step-label"><span class="n">2</span> Foto referensi model <span class="optional">(opsional)</span></div>
+          <div class="drop ref" id="refDropZone">
+            <img class="preview" id="refPreview" alt="Pratinjau foto referensi model baju" style="display:none">
+            <div class="ref-empty" id="refEmpty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 4 7l2 3 2-1v12h8V9l2 1 2-3-5-4a3 3 0 0 1-6 0Z"/></svg>
+              <b>Punya model baju impian?</b>
+              <p class="hint">Upload foto modelnya di sini — misalnya kebaya atau dress dari Instagram/Pinterest. Hasil generate akan <b>mengikuti siluet &amp; model referensi</b>, tapi <b>motif dan warnanya dari kain Anda</b> di langkah 1. Kosongkan saja kalau mau AI menyusun modelnya sendiri.</p>
+            </div>
+            <b id="refName" style="display:none"></b>
+            <div class="drop-actions">
+              <label class="btn btn-ghost" style="padding:12px 20px;font-size:14px;min-height:46px;cursor:pointer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                <span id="refUploadLabel">Upload Referensi Model</span>
+                <input type="file" id="refInput" accept="image/*" hidden>
+              </label>
+              <button class="btn btn-ghost ref-remove" id="refRemoveBtn" type="button" style="padding:12px 20px;font-size:14px;min-height:46px">Hapus Referensi</button>
+            </div>
+          </div>
+
+          <div class="step-label"><span class="n">3</span> Model baju</div>
           <div class="chip-row" id="garmentRow">
             <button class="chip" data-value="Kebaya" aria-pressed="true">Kebaya</button>
             <button class="chip" data-value="Gaun Pengantin" aria-pressed="false">Gaun Pengantin</button>
@@ -412,7 +438,7 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
             <button class="chip" data-value="Setelan" aria-pressed="false">Setelan</button>
           </div>
 
-          <div class="step-label"><span class="n">3</span> Gaya tampilan</div>
+          <div class="step-label"><span class="n">4</span> Gaya tampilan</div>
           <div class="chip-row" id="styleRow">
             <button class="chip" data-value="Elegan" aria-pressed="true">Elegan</button>
             <button class="chip" data-value="Modest" aria-pressed="false">Modest</button>
@@ -420,7 +446,7 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
             <button class="chip" data-value="Glamor" aria-pressed="false">Glamor</button>
           </div>
 
-          <div class="step-label"><span class="n">4</span> Warna aksen</div>
+          <div class="step-label"><span class="n">5</span> Warna aksen</div>
           <div class="chip-row" id="accentRow">
             <button class="swatch" data-value="Emas" aria-pressed="true" aria-label="Aksen emas"><i style="background:linear-gradient(135deg,#e6c987,#b98c3e)"></i></button>
             <button class="swatch" data-value="Emerald" aria-pressed="false" aria-label="Aksen emerald"><i style="background:linear-gradient(135deg,#17a186,#0a4a3e)"></i></button>
@@ -429,7 +455,7 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
             <button class="swatch" data-value="Hitam" aria-pressed="false" aria-label="Aksen hitam"><i style="background:linear-gradient(135deg,#3a3a3a,#0c0c0c)"></i></button>
           </div>
 
-          <div class="step-label"><span class="n">5</span> Catatan desain <span style="color:var(--muted);font-weight:600">(opsional)</span></div>
+          <div class="step-label"><span class="n">6</span> Catatan desain <span style="color:var(--muted);font-weight:600">(opsional)</span></div>
           <textarea id="noteInput" placeholder="Mis. kebaya akad lengan panjang, payet di dada, ekor pendek, hijab friendly…"></textarea>
 
           <button class="btn btn-gold generate" id="generateBtn">
@@ -458,7 +484,7 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
             <div class="result-imgs">
               <figure>
                 <img id="resultDesignImg" alt="Hasil desain AI dari kain yang Anda upload">
-                <figcaption>Desain Jadi<span>Motif mengikuti kain upload</span></figcaption>
+                <figcaption>Desain Jadi<span id="designCaptionSub">Motif mengikuti kain upload</span></figcaption>
               </figure>
               <figure>
                 <img id="resultSketchImg" alt="Sketsa teknis AI dari kain yang Anda upload" style="display:none">
@@ -654,6 +680,10 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
         <p class="ans">AI membaca warna, skala, dan karakter motif Anda lalu menempatkannya mengikuti siluet baju. Hasilnya sangat dekat secara kesan, tapi bukan salinan piksel-per-piksel — penempatan bunga atau corak bisa bergeser. Untuk membayangkan hasil akhirnya, ini sudah meyakinkan; untuk hasil jadi, kain asli dan pengerjaan desainer yang menentukan.</p>
       </details>
       <details>
+        <summary>Bisa pakai foto model baju dari Instagram sebagai referensi?</summary>
+        <p class="ans">Bisa — itu justru cara customer fashion biasanya datang. Upload foto model impian Anda di langkah "Foto referensi model" pada Demo AI, plus foto kain Anda sendiri. Hasil generate-nya mengikuti siluet dan model referensi tersebut, tapi motif dan warnanya diambil dari kain Anda. Referensi ini opsional: tanpa referensi, AI menyusun modelnya dari pilihan model &amp; gaya Anda. Hasilnya tetap tafsiran AI, jadi detail kecil seperti kancing atau payet bisa sedikit berbeda dari foto referensi.</p>
+      </details>
+      <details>
         <summary>Sketsanya bisa langsung dipakai untuk memotong pola?</summary>
         <p class="ans">Belum. Sketsa teknisnya menunjukkan tampak depan–belakang dan detail konstruksi (kerah, lengan, tali, belahan) sebagai bahan diskusi dengan penjahit. Pola jahit dengan ukuran presisi tetap dibuat manual oleh pattern maker Anda.</p>
       </details>
@@ -749,7 +779,7 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
   });
 
   /* --- chip groups --- */
-  var state = { garment:'Kebaya', style:'Elegan', accent:'Emas', fabric:'Kain contoh — batik emerald–emas' };
+  var state = { garment:'Kebaya', style:'Elegan', accent:'Emas', fabric:'Kain contoh — batik emerald–emas', referenceName:'' };
   function chipGroup(id, key){
     var row = document.getElementById(id);
     row.querySelectorAll('button').forEach(function(btn){
@@ -794,6 +824,52 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
     state.fabric = 'Kain contoh — batik emerald–emas';
     fabricName.textContent = state.fabric;
     input.value = '';
+  });
+
+  /* --- reference model upload (opsional) --- */
+  var refInput = document.getElementById('refInput');
+  var refPreview = document.getElementById('refPreview');
+  var refEmpty = document.getElementById('refEmpty');
+  var refName = document.getElementById('refName');
+  var refDrop = document.getElementById('refDropZone');
+  var refRemoveBtn = document.getElementById('refRemoveBtn');
+  var refUploadLabel = document.getElementById('refUploadLabel');
+  function useRefFile(file){
+    if (!file || file.type.indexOf('image/') !== 0) return;
+    var reader = new FileReader();
+    reader.onload = function(e){
+      refPreview.src = e.target.result;
+      refPreview.style.display = 'block';
+      refEmpty.style.display = 'none';
+      state.referenceName = file.name;
+      refName.textContent = 'Referensi model: ' + file.name;
+      refName.style.display = 'block';
+      refRemoveBtn.classList.add('on');
+      refUploadLabel.textContent = 'Ganti Referensi';
+    };
+    reader.readAsDataURL(file);
+  }
+  function clearReference(){
+    refPreview.removeAttribute('src');
+    refPreview.style.display = 'none';
+    refEmpty.style.display = 'block';
+    state.referenceName = '';
+    refName.textContent = '';
+    refName.style.display = 'none';
+    refRemoveBtn.classList.remove('on');
+    refUploadLabel.textContent = 'Upload Referensi Model';
+    refInput.value = '';
+  }
+  refInput.addEventListener('change', function(){ useRefFile(refInput.files[0]); });
+  refRemoveBtn.addEventListener('click', clearReference);
+  ['dragover','dragenter'].forEach(function(ev){
+    refDrop.addEventListener(ev, function(e){ e.preventDefault(); refDrop.classList.add('drag'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    refDrop.addEventListener(ev, function(e){ e.preventDefault(); refDrop.classList.remove('drag'); });
+  });
+  refDrop.addEventListener('drop', function(e){
+    if (e.dataTransfer.files.length) useRefFile(e.dataTransfer.files[0]);
   });
 
   /* --- generate: AI live via Cloudflare Worker --- */
@@ -841,8 +917,8 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
   }
   function hideError(){ errorBox.classList.remove('on'); }
 
-  /* kain (upload / contoh) -> JPEG base64, sisi terpanjang maks 512px */
-  function fabricToBase64(){
+  /* gambar (kain / referensi) -> JPEG base64, sisi terpanjang maks 512px */
+  function imageToBase64(src, label){
     return new Promise(function(resolve, reject){
       var img = new Image();
       img.onload = function(){
@@ -854,10 +930,10 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
           canvas.width = w; canvas.height = h;
           canvas.getContext('2d').drawImage(img, 0, 0, w, h);
           resolve(canvas.toDataURL('image/jpeg', 0.85).split(',')[1]);
-        } catch (e) { reject(new Error('Foto kain tidak bisa dibaca browser. Coba foto lain format JPG/PNG.')); }
+        } catch (e) { reject(new Error(label + ' tidak bisa dibaca browser. Coba foto lain format JPG/PNG.')); }
       };
-      img.onerror = function(){ reject(new Error('Foto kain tidak bisa dibaca browser (format mungkin HEIC). Coba foto lain format JPG/PNG.')); };
-      img.src = preview.src;
+      img.onerror = function(){ reject(new Error(label + ' tidak bisa dibaca browser (format mungkin HEIC). Coba foto lain format JPG/PNG.')); };
+      img.src = src;
     });
   }
 
@@ -872,13 +948,15 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
   function callAI(mode, req){
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timeout = ctrl ? setTimeout(function(){ ctrl.abort(); }, 150000) : null;
+    var payload = {
+      image: req.image, model: req.model, style: req.style,
+      accent: req.accent, note: req.note, mode: mode
+    };
+    if (req.reference) payload.reference = req.reference;
     return fetch(AI_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        image: req.image, model: req.model, style: req.style,
-        accent: req.accent, note: req.note, mode: mode
-      }),
+      body: JSON.stringify(payload),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function(res){
       return res.text().then(function(text){
@@ -908,8 +986,12 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
 
   function renderSummary(req){
     document.getElementById('resultTitle').textContent = req.model + ' ' + req.style;
+    document.getElementById('designCaptionSub').textContent = req.reference
+      ? 'Model mengikuti referensi · motif dari kain Anda'
+      : 'Motif mengikuti kain upload';
     document.getElementById('resultSummary').innerHTML =
       '<b>Bahan:</b> ' + escapeHtml(req.fabric) + '<br>' +
+      (req.reference ? '<b>Referensi model:</b> ' + escapeHtml(req.referenceName || 'foto referensi Anda') + ' — siluet mengikuti referensi, motif dari kain Anda<br>' : '') +
       '<b>Model:</b> ' + escapeHtml(req.model) + ' &nbsp;·&nbsp; <b>Gaya:</b> ' + escapeHtml(req.style) +
       ' &nbsp;·&nbsp; <b>Aksen:</b> ' + escapeHtml(req.accent) +
       (req.note ? '<br><b>Catatan Anda:</b> ' + escapeHtml(req.note) : '');
@@ -959,14 +1041,21 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
     setProgress(6, 'Menyiapkan foto kain Anda…');
     if (window.innerWidth < 860) progressBox.scrollIntoView({behavior:'smooth', block:'center'});
 
-    fabricToBase64().then(function(b64){
+    var hasRef = !!(state.referenceName && refPreview.getAttribute('src'));
+    Promise.all([
+      imageToBase64(preview.src, 'Foto kain'),
+      hasRef ? imageToBase64(refPreview.src, 'Foto referensi model') : Promise.resolve(null)
+    ]).then(function(parts){
       var req = {
-        image: b64, model: state.garment, style: state.style,
+        image: parts[0], model: state.garment, style: state.style,
         accent: state.accent, fabric: state.fabric,
         note: document.getElementById('noteInput').value.trim()
       };
+      if (parts[1]) { req.reference = parts[1]; req.referenceName = state.referenceName; }
       lastRequest = req;
-      setProgress(14, 'AI live membaca motif & warna kain Anda, lalu menyusun ' + req.model.toLowerCase() + ' ' + req.style.toLowerCase() + '… (bisa beberapa puluh detik)');
+      setProgress(14, req.reference
+        ? 'AI live membaca model referensi Anda, lalu menerapkannya memakai motif & warna kain Anda… (bisa beberapa puluh detik)'
+        : 'AI live membaca motif & warna kain Anda, lalu menyusun ' + req.model.toLowerCase() + ' ' + req.style.toLowerCase() + '… (bisa beberapa puluh detik)');
       creepTo(54);
       return callAI('design', req).then(function(url){
         /* desain berhasil = 1 jatah terpakai (owner tanpa batas) */
