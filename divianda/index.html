@@ -1170,7 +1170,7 @@ body.light .login-error{color:#a93226}
   [ownerUsername, ownerPass].forEach(function(el){
     el.addEventListener('input', function(){ ownerLoginError.hidden = true; });
   });
-  var OWNER_CREDENTIAL_HASH = 'dd3a655a20849e385800959eb1218995262829b1e735349ee18e688e520c37e2';
+  var OWNER_CREDENTIAL_HASH = '8bc9fbbd325d1c398b96b35b37f7c0877929cc43b3d0358ebf74f899488770dc';
   function credentialHash(username, password){
     if (!window.crypto || !crypto.subtle || !window.TextEncoder)
       return Promise.reject(new Error('unsupported'));
