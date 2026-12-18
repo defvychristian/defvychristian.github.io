@@ -185,6 +185,30 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--gold);flex:none;line-height:1}
 details[open] summary::after{content:"–"}
 details .ans{padding:0 20px 19px;color:var(--muted);font-size:14.5px;line-height:1.7;margin:0}
+/* tentang: profil owner + studio */
+.profile-card{background:linear-gradient(160deg,color-mix(in srgb,var(--emerald) 16%,var(--card)),var(--card) 55%);border:1px solid var(--line);border-radius:26px;padding:32px 24px 28px;box-shadow:var(--shadow);text-align:center;margin-bottom:14px}
+.profile-photo{width:124px;height:124px;border-radius:50%;object-fit:cover;margin:0 auto 16px;padding:3px;background:linear-gradient(140deg,var(--gold2),var(--gold) 55%,var(--emerald2));box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.profile-card h3{font-size:40px}
+.profile-user{display:inline-block;margin-top:4px;color:var(--gold2);font-weight:800;font-size:15px;text-decoration:none}
+.profile-user:hover{text-decoration:underline}
+.profile-bio{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--ink);margin:10px auto 0;max-width:26em;line-height:1.45}
+.ig-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.ig-link{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:10px 16px 10px 12px;text-decoration:none;text-align:left;min-height:48px;transition:border-color .15s,transform .15s}
+.ig-link:active{transform:scale(.98)}
+.ig-link:hover{border-color:var(--gold)}
+.ig-link svg{width:20px;height:20px;color:var(--gold2);flex:none}
+.ig-link b{display:block;font-size:13.5px;line-height:1.25}
+.ig-link span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.3}
+.profile-divider{height:1px;background:var(--line);margin:26px auto;max-width:520px}
+.studio-about{max-width:640px;margin:0 auto}
+.studio-about h4{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;margin:0 0 8px}
+.studio-about h4 em{color:var(--gold2)}
+.studio-about p{margin:0;font-size:15px}
+.service-row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:18px}
+.service-row span{border:1px solid var(--line);background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--gold2);font-size:12.5px;font-weight:800;letter-spacing:.04em;padding:9px 15px;border-radius:999px}
+.profile-cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.profile-wa-num{font-size:13.5px;color:var(--muted);font-weight:700}
+.faq-head{margin-top:44px}
 .cta-band{margin:30px 0 6px;border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--line)}
 .cta-band img{width:100%;height:340px;object-fit:cover;object-position:center 30%}
 .cta-band .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,9,.15),rgba(8,12,9,.88));display:flex;flex-direction:column;justify-content:flex-end;padding:26px;color:#f3ecdc}
@@ -676,11 +700,61 @@ body.light .login-error{color:#a93226}
   </div>
 </div>
 
-<!-- ============ FAQ ============ -->
+<!-- ============ TENTANG + FAQ ============ -->
 <div class="page" id="page-faq">
   <div class="wrap">
     <section class="block" style="padding-top:30px">
       <div class="sec-head">
+        <span class="eyebrow">Tentang</span>
+        <h2>Kenalan dengan <em>Divianda.</em></h2>
+        <p>Di balik by Divianda ada satu desainer yang menangani langsung setiap busana — dari konsultasi desain, fitting, sampai hari istimewa Anda.</p>
+      </div>
+
+      <article class="profile-card">
+        <img class="profile-photo" src="data:image/jpeg;base64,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" alt="Foto profil Divia Lupitadinda, owner by Divianda" width="124" height="124">
+        <span class="badge">Owner &amp; Desainer</span>
+        <h3 style="margin-top:12px">Divia Lupitadinda</h3>
+        <a class="profile-user" href="https://www.instagram.com/divianda" target="_blank" rel="noopener">@divianda</a>
+        <p class="profile-bio">&ldquo;Life Behind @dressupdivianda and @divianda.sewakatalog&rdquo;</p>
+
+        <div class="ig-links">
+          <a class="ig-link" href="https://www.instagram.com/divianda" target="_blank" rel="noopener" aria-label="Instagram pribadi Divia Lupitadinda, @divianda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            <span><b>@divianda</b><span>instagram.com/divianda · pribadi</span></span>
+          </a>
+          <a class="ig-link" href="https://www.instagram.com/dressupdivianda" target="_blank" rel="noopener" aria-label="Instagram studio by Divianda, @dressupdivianda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            <span><b>@dressupdivianda</b><span>instagram.com/dressupdivianda · studio</span></span>
+          </a>
+          <a class="ig-link" href="https://www.instagram.com/divianda.sewakatalog" target="_blank" rel="noopener" aria-label="Instagram katalog sewa Divianda, @divianda.sewakatalog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            <span><b>@divianda.sewakatalog</b><span>instagram.com/divianda.sewakatalog · katalog sewa</span></span>
+          </a>
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <div class="studio-about">
+          <h4>Tentang studio <em>by Divianda</em></h4>
+          <p>by Divianda adalah studio busana custom untuk hari istimewa Anda — kebaya, dress, dan suit dibuat khusus mengikuti ukuran dan karakter pemakainya, termasuk wedding attire dari akad sampai resepsi. Setiap order ditangani by appointment, supaya konsultasi dan fitting Anda mendapat waktu penuh tanpa terburu-buru.</p>
+          <div class="service-row">
+            <span>Custom Kebaya</span>
+            <span>Custom Dress</span>
+            <span>Custom Suit</span>
+            <span>Wedding Attire</span>
+            <span>Order by Appointment</span>
+          </div>
+          <div class="profile-cta">
+            <a class="btn btn-emerald" href="https://wa.me/6281334135358?text=Halo%20Divianda%2C%20saya%20mau%20konsultasi%20busana%20custom%20di%20by%20Divianda." target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
+              Chat WhatsApp Owner
+            </a>
+            <span class="profile-wa-num">WA owner: +62 813-3413-5358</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="sec-head faq-head">
         <span class="eyebrow">Tanya Jawab</span>
         <h2>Yang biasanya <em>ditanyakan dulu.</em></h2>
       </div>
@@ -759,8 +833,8 @@ body.light .login-error{color:#a93226}
     Cara
   </button>
   <button data-page="faq">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
-    Tanya
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>
+    Tentang
   </button>
 </nav>
 
