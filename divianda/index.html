@@ -239,15 +239,38 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
 .quota .dots i{width:9px;height:9px;border-radius:50%;background:var(--gold);display:block}
 .quota .dots i.used{background:transparent;border:1.5px solid var(--gold)}
 /* ruang kerja owner */
-.lock-wrap{max-width:520px;margin:10px auto 0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 26px;box-shadow:var(--shadow)}
+.lock-wrap{max-width:580px;text-align:left;margin:10px auto 0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 26px;box-shadow:var(--shadow)}
 .lock-ic{width:68px;height:68px;margin:0 auto 16px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2);background:color-mix(in srgb,var(--gold) 12%,transparent)}
 .lock-ic svg{width:30px;height:30px}
 .lock-wrap h3{font-size:34px;margin-bottom:8px}
 .lock-wrap p{font-size:14.5px;margin:0 0 20px}
 .owner-field{display:grid;gap:10px;text-align:left;margin-bottom:16px}
 .owner-field label{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.owner-field input{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:14px 16px;min-height:50px}
-.owner-field input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.owner-field input,.owner-field select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:14px 16px;min-height:50px}
+.owner-field input:focus,.owner-field select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.owner-field .hint{font-size:12px;color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0;line-height:1.5}
+.auth-head{text-align:center}
+.auth-tabs{display:flex;gap:5px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px;margin:22px 0 20px}
+.auth-tabs button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:999px;padding:12px 10px;font-weight:800;font-size:14.5px;min-height:46px}
+.auth-tabs button.active{background:var(--emerald);color:#eafff6}
+.auth-panel[hidden]{display:none}
+.auth-form{display:grid;gap:14px;text-align:left}
+.auth-form .owner-field{margin-bottom:0}
+.field-grid{display:grid;gap:14px}
+@media(min-width:560px){.field-grid{grid-template-columns:1fr 1fr}}
+.auth-links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:16px;font-size:13.5px;color:var(--muted);font-weight:600}
+.auth-link{border:0;background:none;padding:4px 2px;color:var(--gold2);font-weight:800;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.auth-notice{border:1px solid var(--emerald2);background:color-mix(in srgb,var(--emerald) 16%,var(--card));border-radius:14px;padding:12px 16px;font-size:14px;font-weight:700;line-height:1.55;margin:0 0 16px;text-align:left}
+.auth-notice[hidden]{display:none}
+.auth-sub{font-size:14px;margin:0 0 16px;text-align:left}
+.forgot-question{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;line-height:1.3;margin:0 0 16px;text-align:left}
+.account-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 15px;font-weight:800;font-size:13.5px;min-height:42px;max-width:190px}
+.account-pill svg{width:17px;height:17px;flex:none;color:var(--gold2)}
+.account-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.member-quota{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}
+.member-quota b{font-family:"Cormorant Garamond",serif;font-size:56px;color:var(--gold2);line-height:1}
+.member-quota span{font-size:13.5px;color:var(--muted);font-weight:700;line-height:1.5}
+@media(max-width:640px){.topbar-in{padding:10px 14px;gap:8px}.brand{font-size:22px;gap:8px;white-space:nowrap;min-width:0}.brand .mark{width:30px;height:30px}.brand small{letter-spacing:.24em;font-size:8px}.top-actions{gap:6px;flex:none}.account-pill{padding:9px 12px;font-size:12.5px;max-width:118px;min-height:40px}.icon-btn{width:40px;height:40px}.wa-pill{min-height:40px;padding:10px 12px}}
 .login-error{border:1px solid #c0392b;background:color-mix(in srgb,#c0392b 12%,var(--card));color:#e88;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:700;line-height:1.55;margin:0 0 16px;text-align:left}
 body.light .login-error{color:#a93226}
 .login-error[hidden]{display:none}
@@ -313,6 +336,10 @@ body.light .login-error{color:#a93226}
   <div class="topbar-in">
     <div class="brand"><img class="mark" src="data:image/jpeg;base64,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" alt="Foto profil Divianda, owner by Divianda" width="34" height="34"><span>by Divianda<small>Dress Up Divianda</small></span></div>
     <div class="top-actions">
+      <button class="account-pill" id="accountBtn" type="button" aria-label="Akun member by Divianda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>
+        <span id="accountBtnLabel">Masuk</span>
+      </button>
       <button class="icon-btn" id="themeBtn" aria-label="Ganti mode gelap terang">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
@@ -367,7 +394,7 @@ body.light .login-error{color:#a93226}
       <div class="sec-head">
         <span class="eyebrow">Satu Web, Dua Lapis</span>
         <h2>Etalase untuk customer.<br><em>Ruang kerja untuk Anda.</em></h2>
-        <p>Web ini tidak harus dipilih jadi publik atau pribadi — dua-duanya jalan sekaligus. Calon customer melihat etalasenya, Anda bekerja di ruang khususnya.</p>
+        <p>Web ini tidak harus dipilih jadi publik atau pribadi — dua-duanya jalan sekaligus. Calon customer melihat etalasenya dan jadi member untuk generate, Anda bekerja di ruang khususnya.</p>
       </div>
       <div class="hybrid-grid">
         <article class="hybrid-card">
@@ -376,7 +403,7 @@ body.light .login-error{color:#a93226}
           <p>Pengganti link-in-bio: calon customer datang, melihat karya, mencoba AI-nya, lalu membuat janji.</p>
           <ul>
             <li>Landing, galeri transformasi kain, dan katalog sewa</li>
-            <li>Studio Divianda — coba gratis 3× desain pertama</li>
+            <li>Studio Divianda — daftar jadi member, generate 10×/hari</li>
             <li>Tombol WhatsApp untuk appointment &amp; fitting</li>
           </ul>
           <button class="btn btn-ghost" data-goto="studio">Lihat Etalasenya</button>
@@ -386,7 +413,7 @@ body.light .login-error{color:#a93226}
           <h3>Ruang Kerja Divianda</h3>
           <p>Area terkunci khusus Anda sebagai pemilik studio — alat kerja harian, bukan untuk pengunjung.</p>
           <ul>
-            <li>Generate desain lebih leluasa, tanpa batas coba gratis</li>
+            <li>Kuota owner 50× generate/hari, terpisah dari kuota member</li>
             <li>Desain tersimpan rapi per customer, riwayat kain tercatat</li>
             <li>Sketsa teknis siap kirim ke penjahit</li>
           </ul>
@@ -419,8 +446,8 @@ body.light .login-error{color:#a93226}
         <span class="eyebrow">Studio Divianda</span>
         <h2>Coba sendiri: <em>kain jadi desain.</em></h2>
         <p>Upload foto kain Anda atau pakai kain pilihan studio, pilih model dan gayanya, lalu tekan Generate. Punya foto model baju impian? Upload juga sebagai referensi — hasilnya mengikuti model referensi itu, tapi motif dan warnanya dari kain Anda sendiri.</p>
-        <span class="quota" id="quotaPill"><span class="dots" id="quotaDots"><i></i><i></i><i></i></span><span id="quotaText">Coba gratis 3× untuk pengunjung</span></span>
-        <p class="note" style="margin-top:10px">Setiap pengunjung dapat membuat 3× desain gratis di Studio Divianda. Owner yang sudah masuk dapat generate tanpa batas dari Ruang Kerja.</p>
+        <span class="quota" id="quotaPill"><span class="live-dot" aria-hidden="true"></span><span id="quotaText">Member 10× generate/hari · login untuk mulai</span></span>
+        <p class="note" style="margin-top:10px">Generate wajib login. Member dapat 10× generate per hari, owner 50× per hari — sisa kuota hari ini tampil di atas dan dihitung oleh server.</p>
       </div>
       <div class="studio-grid">
         <div class="panel">
@@ -617,27 +644,166 @@ body.light .login-error{color:#a93226}
   <div class="wrap">
     <section class="block" style="padding-top:30px">
       <div class="sec-head">
-        <span class="eyebrow">Khusus Owner · Terkunci</span>
-        <h2>Ruang kerja <em>by Divianda.</em></h2>
-        <p>Bagian ini tidak dibuka untuk pengunjung. Di sinilah Anda generate desain untuk customer, menyimpan hasilnya per nama, dan mengirim sketsa ke penjahit.</p>
+        <span class="eyebrow">Akun Member · Ruang Kerja Owner</span>
+        <h2>Masuk, daftar, <em>dan ruang kerja owner.</em></h2>
+        <p>Member login untuk generate 10×/hari di Studio Divianda dan melihat sisa kuotanya di sini. Ruang kerja lengkap hanya terbuka untuk akun owner by Divianda, dengan kuota 50×/hari.</p>
       </div>
 
-      <div class="lock-wrap" id="lockWrap">
-        <div class="lock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none"/></svg></div>
-        <span class="badge">Area Owner</span>
-        <h3 style="margin-top:12px">Masuk sebagai owner</h3>
-        <p>Masukkan username dan kata sandi owner untuk membuka ruang kerja dan generate desain tanpa batas.</p>
-        <form id="ownerLoginForm" novalidate>
-          <div class="owner-field">
-            <label for="ownerUsername">Username</label>
-            <input id="ownerUsername" type="text" placeholder="Username owner" autocomplete="username" autocapitalize="none" spellcheck="false">
-            <label for="ownerPass">Kata sandi</label>
-            <input id="ownerPass" type="password" placeholder="Kata sandi owner" autocomplete="current-password">
+<div class="lock-wrap" id="authCard">
+        <div class="auth-head">
+          <div class="lock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg></div>
+          <span class="badge">Akun by Divianda</span>
+          <h3 style="margin-top:12px">Masuk atau daftar jadi member</h3>
+          <p>Login wajib untuk generate di Studio Divianda. Member 10× generate/hari, owner 50×/hari.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Masuk atau daftar">
+          <button type="button" id="authTabLogin" class="active" aria-selected="true">Masuk</button>
+          <button type="button" id="authTabRegister" aria-selected="false">Daftar Member</button>
+        </div>
+        <p class="auth-notice" id="authNotice" role="status" hidden></p>
+
+        <div class="auth-panel" id="authPanelLogin">
+          <form class="auth-form" id="loginForm" novalidate>
+            <div class="owner-field">
+              <label for="loginUsername">Username</label>
+              <input id="loginUsername" type="text" placeholder="Username Anda" autocomplete="username" autocapitalize="none" spellcheck="false">
+            </div>
+            <div class="owner-field">
+              <label for="loginPassword">Kata sandi</label>
+              <input id="loginPassword" type="password" placeholder="Kata sandi Anda" autocomplete="current-password">
+            </div>
+            <p class="login-error" id="loginError" role="alert" hidden></p>
+            <button class="btn btn-gold" id="loginBtn" type="submit" style="width:100%">Masuk</button>
+          </form>
+          <div class="auth-links">
+            <span>Belum punya akun? <button type="button" class="auth-link" data-auth-go="register">Daftar jadi member</button></span>
+            <button type="button" class="auth-link" data-auth-go="forgot">Lupa kata sandi?</button>
           </div>
-          <p class="login-error" id="ownerLoginError" role="alert" hidden></p>
-          <button class="btn btn-gold" id="ownerLoginBtn" type="submit" style="width:100%">Masuk Ruang Kerja</button>
-        </form>
-        <p class="note">Area ini khusus owner by Divianda. Pengunjung dapat mencoba Studio Divianda gratis 3× tanpa masuk.</p>
+        </div>
+
+        <div class="auth-panel" id="authPanelRegister" hidden>
+          <form class="auth-form" id="registerForm" novalidate>
+            <div class="owner-field">
+              <label for="regName">Nama lengkap</label>
+              <input id="regName" type="text" placeholder="Nama lengkap Anda" autocomplete="name">
+            </div>
+            <div class="field-grid">
+              <div class="owner-field">
+                <label for="regBirthPlace">Tempat lahir</label>
+                <input id="regBirthPlace" type="text" placeholder="Kota tempat lahir" autocomplete="off">
+              </div>
+              <div class="owner-field">
+                <label for="regBirthDate">Tanggal lahir</label>
+                <input id="regBirthDate" type="date" autocomplete="bday">
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="owner-field">
+                <label for="regWa">Nomor WA</label>
+                <input id="regWa" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="tel">
+              </div>
+              <div class="owner-field">
+                <label for="regSocial">IG / akun sosmed <span class="optional">(opsional)</span></label>
+                <input id="regSocial" type="text" placeholder="@username Instagram" autocomplete="off" autocapitalize="none" spellcheck="false">
+              </div>
+            </div>
+            <div class="owner-field">
+              <label for="regUsername">Username</label>
+              <input id="regUsername" type="text" placeholder="mis. anisa.putri" autocomplete="username" autocapitalize="none" spellcheck="false">
+              <span class="hint">Huruf kecil, angka, titik, garis bawah, atau strip. Tanpa spasi — username ini dipakai untuk masuk.</span>
+            </div>
+            <div class="field-grid">
+              <div class="owner-field">
+                <label for="regPassword">Kata sandi</label>
+                <input id="regPassword" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password">
+              </div>
+              <div class="owner-field">
+                <label for="regPassword2">Ulangi kata sandi</label>
+                <input id="regPassword2" type="password" placeholder="Ketik ulang kata sandi" autocomplete="new-password">
+              </div>
+            </div>
+            <div class="owner-field">
+              <label for="regQuestion">Pertanyaan keamanan</label>
+              <select id="regQuestion">
+                <option value="">Pilih pertanyaan keamanan…</option>
+                <option>Apa nama hewan peliharaan pertama Anda?</option>
+                <option>Apa nama sekolah dasar Anda?</option>
+                <option>Apa makanan favorit masa kecil Anda?</option>
+                <option>Apa nama guru favorit Anda?</option>
+                <option>Apa kota tujuan liburan impian Anda?</option>
+                <option>Apa judul film favorit Anda?</option>
+              </select>
+              <span class="hint">Dipakai untuk mengatur ulang kata sandi kalau Anda lupa — pilih yang jawabannya hanya Anda yang tahu.</span>
+            </div>
+            <div class="owner-field">
+              <label for="regAnswer">Jawaban pertanyaan keamanan</label>
+              <input id="regAnswer" type="text" placeholder="Jawaban Anda" autocomplete="off">
+            </div>
+            <p class="login-error" id="registerError" role="alert" hidden></p>
+            <button class="btn btn-gold" id="registerBtn" type="submit" style="width:100%">Daftar Jadi Member</button>
+          </form>
+          <div class="auth-links">
+            <span>Sudah punya akun? <button type="button" class="auth-link" data-auth-go="login">Masuk di sini</button></span>
+          </div>
+        </div>
+
+        <div class="auth-panel" id="authPanelForgot" hidden>
+          <p class="auth-sub"><b>Lupa kata sandi?</b> Isi username Anda, lalu jawab pertanyaan keamanan yang Anda pilih saat daftar untuk membuat kata sandi baru.</p>
+          <form class="auth-form" id="forgotForm" novalidate>
+            <div class="owner-field">
+              <label for="forgotUsername">Username</label>
+              <input id="forgotUsername" type="text" placeholder="Username Anda" autocomplete="username" autocapitalize="none" spellcheck="false">
+            </div>
+            <p class="login-error" id="forgotError" role="alert" hidden></p>
+            <button class="btn btn-gold" id="forgotBtn" type="submit" style="width:100%">Tampilkan Pertanyaan Keamanan</button>
+          </form>
+          <form class="auth-form" id="resetForm" novalidate hidden style="margin-top:20px">
+            <p class="forgot-question" id="forgotQuestionText"></p>
+            <div class="owner-field">
+              <label for="resetAnswer">Jawaban pertanyaan keamanan</label>
+              <input id="resetAnswer" type="text" placeholder="Jawaban Anda saat daftar" autocomplete="off">
+            </div>
+            <div class="field-grid">
+              <div class="owner-field">
+                <label for="resetPassword">Kata sandi baru</label>
+                <input id="resetPassword" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password">
+              </div>
+              <div class="owner-field">
+                <label for="resetPassword2">Ulangi kata sandi baru</label>
+                <input id="resetPassword2" type="password" placeholder="Ketik ulang kata sandi baru" autocomplete="new-password">
+              </div>
+            </div>
+            <p class="login-error" id="resetError" role="alert" hidden></p>
+            <button class="btn btn-gold" id="resetBtn" type="submit" style="width:100%">Simpan Kata Sandi Baru</button>
+          </form>
+          <div class="auth-links">
+            <button type="button" class="auth-link" data-auth-go="login">Kembali ke form masuk</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash" id="memberDash">
+        <div class="dash-top">
+          <div>
+            <span class="badge">Akun Member</span>
+            <h3 style="margin-top:10px" id="memberName">Member by Divianda</h3>
+            <p id="memberUsername">@member · Member</p>
+          </div>
+          <div class="cta-row">
+            <button class="btn btn-gold" data-goto="studio">+ Generate Desain</button>
+            <button class="btn btn-ghost" id="memberLogoutBtn">Keluar</button>
+          </div>
+        </div>
+        <div class="dash-panel">
+          <h3>Sisa kuota hari ini</h3>
+          <div class="member-quota"><b id="memberQuotaBig">—</b><span id="memberQuotaText">dari 10× generate per hari untuk member</span></div>
+          <p class="sub" style="margin:8px 0 0">Kuota dihitung per hari oleh server dan diperbarui setiap kali Anda generate. Ruang kerja lengkap khusus akun owner — sebagai member, Anda generate langsung di Studio Divianda.</p>
+          <div class="result-actions">
+            <button class="btn btn-emerald" data-goto="studio">Buka Studio Divianda</button>
+            <a class="btn btn-ghost" href="https://wa.me/6281334135358?text=Halo%2C%20saya%20member%20by%20Divianda.%20Mau%20konsultasi%20desain%20kebaya%2Fgaun%20custom." target="_blank" rel="noopener">Konsultasi via WhatsApp</a>
+          </div>
+        </div>
       </div>
 
       <div class="dash" id="ownerDash">
@@ -645,7 +811,7 @@ body.light .login-error{color:#a93226}
           <div>
             <span class="badge">Ruang Kerja Owner</span>
             <h3 style="margin-top:10px">Selamat bekerja, Divianda</h3>
-            <p>Generate leluasa di sini — tidak terpotong batas coba gratis 3×.</p>
+            <p id="ownerQuotaText">Kuota owner 50× generate/hari.</p>
           </div>
           <div class="cta-row">
             <button class="btn btn-gold" data-goto="studio">+ Generate Desain Baru</button>
@@ -692,7 +858,7 @@ body.light .login-error{color:#a93226}
 
           <div class="dash-panel">
             <h3>Kenapa dipisah dari publik?</h3>
-            <p class="sub" style="margin-bottom:0">Pengunjung dapat mencoba Studio Divianda gratis 3× untuk membayangkan desain dari kain mereka. Ruang kerja ini khusus Anda sebagai owner, dengan generate tanpa batas — customer datang lewat etalase, lalu Anda layani penuh di sini.</p>
+            <p class="sub" style="margin-bottom:0">Member yang sudah login dapat generate 10×/hari di Studio Divianda untuk membayangkan desain dari kain mereka, dan hanya melihat status akun + sisa kuotanya. Ruang kerja ini khusus Anda sebagai owner, dengan kuota 50×/hari — customer datang lewat etalase, lalu Anda layani penuh di sini.</p>
           </div>
         </div>
       </div>
@@ -772,7 +938,7 @@ body.light .login-error{color:#a93226}
       </details>
       <details>
         <summary>Web ini untuk publik atau untuk saya sendiri?</summary>
-        <p class="ans">Dua-duanya — model hybrid. Etalase publik (landing, galeri, Studio Divianda dengan coba gratis 3×) untuk calon customer, dan Ruang Kerja terkunci khusus Anda sebagai owner untuk generate lebih leluasa, menyimpan desain per customer, dan mengirim sketsa ke penjahit. Customer tidak bisa masuk ke ruang kerja Anda.</p>
+        <p class="ans">Dua-duanya — model hybrid. Etalase publik (landing, galeri, dan Studio Divianda) untuk calon customer: daftar jadi member untuk generate 10×/hari. Ruang Kerja terkunci khusus Anda sebagai owner (kuota 50×/hari) untuk menyimpan desain per customer dan mengirim sketsa ke penjahit. Member biasa hanya melihat status akun dan sisa kuotanya — tidak bisa masuk ke ruang kerja Anda.</p>
       </details>
       <details>
         <summary>Saya belum punya kain, bisa tetap konsultasi?</summary>
@@ -825,8 +991,8 @@ body.light .login-error{color:#a93226}
     Galeri
   </button>
   <button data-page="ruang">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-    Owner
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>
+    Akun
   </button>
   <button data-page="cara">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
@@ -955,6 +1121,85 @@ body.light .login-error{color:#a93226}
     if (e.dataTransfer.files.length) useRefFile(e.dataTransfer.files[0]);
   });
 
+  /* --- sesi akun member/owner (token dari server AI) --- */
+  var AI_BASE = 'https://divianda-fashion-ai.studiotools.workers.dev';
+  var SESSION_TOKEN_KEY = 'divianda-session-token';
+  var SESSION_USER_KEY = 'divianda-session-user';
+  var session = null;
+  var pendingGenerate = false;
+  function todayKey(){
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+  }
+  function quotaLimitFor(role){ return role === 'owner' ? 50 : 10; }
+  function isOwner(){ return !!(session && session.role === 'owner'); }
+  function pickNumber(){
+    for (var i = 0; i < arguments.length; i++){
+      var v = arguments[i];
+      if (v !== null && v !== undefined && v !== '' && isFinite(Number(v))) return Number(v);
+    }
+    return null;
+  }
+  function saveSession(){
+    try {
+      if (session && session.token){
+        window.localStorage.setItem(SESSION_TOKEN_KEY, session.token);
+        window.localStorage.setItem(SESSION_USER_KEY, JSON.stringify({
+          username: session.username, name: session.name, role: session.role,
+          quotaLeft: session.quotaLeft, quotaLimit: session.quotaLimit, quotaDate: session.quotaDate
+        }));
+      } else {
+        window.localStorage.removeItem(SESSION_TOKEN_KEY);
+        window.localStorage.removeItem(SESSION_USER_KEY);
+      }
+    } catch (e) {}
+  }
+  function loadSession(){
+    try { window.localStorage.removeItem('divianda-owner-session'); } catch (e) {}
+    try {
+      var token = window.localStorage.getItem(SESSION_TOKEN_KEY);
+      if (!token) return null;
+      var user = {};
+      try { user = JSON.parse(window.localStorage.getItem(SESSION_USER_KEY) || '{}'); } catch (e) { user = {}; }
+      var role = String(user.role || 'member').toLowerCase() === 'owner' ? 'owner' : 'member';
+      return {
+        token: token,
+        username: user.username || '',
+        name: user.name || user.username || '',
+        role: role,
+        quotaLeft: user.quotaDate === todayKey() ? pickNumber(user.quotaLeft) : null,
+        quotaLimit: pickNumber(user.quotaLimit) || quotaLimitFor(role),
+        quotaDate: user.quotaDate || ''
+      };
+    } catch (e) { return null; }
+  }
+  session = loadSession();
+  function clearSession(){
+    session = null;
+    saveSession();
+  }
+  /* sisa kuota selalu dari server (field quotaLeft), tidak dihitung di browser */
+  function applyQuotaFrom(data){
+    if (!session || !data) return;
+    var user = data.user || data.account || {};
+    var left = pickNumber(data.quotaLeft, user.quotaLeft);
+    var limit = pickNumber(data.quotaLimit, data.quota, data.limit, user.quotaLimit, user.quota, user.limit);
+    if (left !== null){ session.quotaLeft = left; session.quotaDate = todayKey(); }
+    if (limit !== null) session.quotaLimit = limit;
+    if (left !== null || limit !== null){ saveSession(); renderAccountUI(); }
+  }
+  function isQuotaError(err){
+    return !!(err && (err.status === 429 || /kuota|quota|habis|limit/i.test(err.message || '')));
+  }
+  function isAuthError(err){
+    return !!(err && (err.status === 401 || err.status === 403));
+  }
+  function goToAuth(tab, notice){
+    goto('ruang');
+    showAuthTab(tab || 'login');
+    if (notice) showAuthNotice(notice);
+  }
+
   /* --- generate: AI live via Cloudflare Worker --- */
   var AI_ENDPOINT = 'https://divianda-fashion-ai.studiotools.workers.dev/';
   var genBtn = document.getElementById('generateBtn');
@@ -1036,19 +1281,25 @@ body.light .login-error{color:#a93226}
       accent: req.accent, note: req.note, mode: mode
     };
     if (req.reference) payload.reference = req.reference;
+    var headers = { 'Content-Type': 'application/json' };
+    if (session && session.token) headers['Authorization'] = 'Bearer ' + session.token;
     return fetch(AI_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: headers,
       body: JSON.stringify(payload),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function(res){
       return res.text().then(function(text){
         var data = null;
         try { data = JSON.parse(text); } catch (e) { /* bukan JSON */ }
+        applyQuotaFrom(data);
         if (!res.ok || !data || !data.image){
-          var msg = (data && data.error) ? String(data.error)
+          var msg = (data && (data.error || data.message)) ? String(data.error || data.message)
             : 'Server AI membalas HTTP ' + res.status + (text ? ': ' + text.slice(0, 200) : '');
-          throw new Error(msg);
+          var err = new Error(msg);
+          err.status = res.status;
+          err.data = data;
+          throw err;
         }
         return imageDataUrl(String(data.image));
       });
@@ -1100,18 +1351,26 @@ body.light .login-error{color:#a93226}
       setProgress(100, 'Selesai — desain + sketsa dari kain Anda.');
     }).catch(function(err){
       sketchWait.textContent = 'Sketsa belum berhasil dibuat. Desain di samping tetap hasil kain Anda — tekan Coba Lagi untuk menggambar sketsanya saja.';
-      showError('Desain berhasil, sketsa gagal',
-        'AI sudah membuat desain dari kain Anda, tapi sketsa teknisnya gagal: ' + err.message +
-        ' Tekan Coba Lagi untuk mengulang sketsanya saja (tidak memotong jatah coba gratis).');
+      if (isAuthError(err)){
+        clearSession(); renderAccountUI();
+        showError('Sesi Anda berakhir', err.message);
+      } else if (isQuotaError(err)){
+        showError('Kuota hari ini habis', err.message);
+      } else {
+        showError('Desain berhasil, sketsa gagal',
+          'AI sudah membuat desain dari kain Anda, tapi sketsa teknisnya gagal: ' + err.message +
+          ' Tekan Coba Lagi untuk mengulang sketsanya saja.');
+      }
       throw err;
     });
   }
 
   function generate(){
     if (generating) return;
-    if (!ownerMode && quotaLeft <= 0){
-      showToast('Coba gratis 3× sudah terpakai — lanjut konsultasi via WhatsApp, atau masuk sebagai owner untuk generate tanpa batas');
-      document.getElementById('quotaPill').scrollIntoView({behavior:'smooth', block:'center'});
+    if (!session || !session.token){
+      pendingGenerate = true;
+      showToast('Login dulu untuk generate — member 10×/hari');
+      goToAuth('login', 'Login dulu untuk generate di Studio Divianda. Member dapat 10× generate/hari, owner 50×/hari. Belum punya akun? Daftar jadi member lewat tab di atas.');
       return;
     }
     generating = true;
@@ -1141,8 +1400,7 @@ body.light .login-error{color:#a93226}
         : 'AI live membaca motif & warna kain Anda, lalu menyusun ' + req.model.toLowerCase() + ' ' + req.style.toLowerCase() + '… (bisa beberapa puluh detik)');
       creepTo(54);
       return callAI('design', req).then(function(url){
-        /* desain berhasil = 1 jatah terpakai (owner tanpa batas) */
-        if (!ownerMode) { quotaLeft--; renderQuota(); }
+        /* sisa kuota diperbarui dari field quotaLeft respons server (callAI) */
         lastDesignUrl = url;
         designImg.src = url;
         document.getElementById('downloadDesignBtn').href = url;
@@ -1163,15 +1421,28 @@ body.light .login-error{color:#a93226}
     }).catch(function(err){
       finishGenerate();
       if (!resultBox.classList.contains('on')){
-        /* gagal total: jatah tidak dipotong, tidak ada gambar pengganti yang disusupkan */
-        showError('AI belum berhasil memproses kain Anda',
-          err.message + ' Jatah coba gratis Anda tidak berkurang.');
+        /* gagal total: tidak ada gambar pengganti yang disusupkan */
+        if (isAuthError(err)){
+          clearSession(); renderAccountUI();
+          showError('Sesi Anda berakhir', err.message);
+          goToAuth('login', err.message);
+        } else if (isQuotaError(err)){
+          /* pesan kuota habis dari server ditampilkan apa adanya */
+          showError('Kuota hari ini habis', err.message);
+        } else {
+          showError('AI belum berhasil memproses kain Anda', err.message);
+        }
       }
     });
   }
 
   document.getElementById('retryBtn').addEventListener('click', function(){
     if (generating) return;
+    if (!session || !session.token){
+      pendingGenerate = true;
+      goToAuth('login', 'Login dulu untuk generate di Studio Divianda. Member dapat 10× generate/hari, owner 50×/hari.');
+      return;
+    }
     /* desain sudah jadi tapi sketsa gagal -> ulang sketsa saja, tanpa potong jatah */
     if (resultBox.classList.contains('on') && lastRequest && !sketchImg.getAttribute('src')){
       generating = true;
@@ -1199,23 +1470,16 @@ body.light .login-error{color:#a93226}
   });
 
 
-  /* --- hybrid: quota coba gratis + ruang kerja owner --- */
-  var quotaLeft = 3;
-  var OWNER_SESSION_KEY = 'divianda-owner-session';
-  var ownerMode = false;
-  try { ownerMode = window.localStorage.getItem(OWNER_SESSION_KEY) === 'active'; } catch (e) { ownerMode = false; }
+  /* --- akun member/owner: register, login, lupa kata sandi, kuota server --- */
   var quotaText = document.getElementById('quotaText');
-  var quotaDots = document.getElementById('quotaDots');
-  function renderQuota(){
-    var dots = quotaDots.querySelectorAll('i');
-    dots.forEach(function(d, idx){ d.classList.toggle('used', !ownerMode && idx >= quotaLeft); });
-    quotaText.textContent = ownerMode
-      ? 'Mode owner aktif · generate tanpa batas'
-      : quotaLeft > 0
-      ? 'Coba gratis · sisa ' + quotaLeft + '× desain'
-      : 'Coba gratis 3× sudah terpakai · lanjut via WhatsApp / masuk sebagai owner';
+  function quotaSentence(){
+    if (!session) return 'Member 10× generate/hari · login untuk mulai';
+    var limit = session.quotaLimit || quotaLimitFor(session.role);
+    if (session.quotaLeft !== null && session.quotaLeft !== undefined)
+      return (isOwner() ? 'Owner' : 'Member') + ' · sisa kuota hari ini ' + session.quotaLeft + ' dari ' + limit + '× generate';
+    return 'Login sebagai @' + (session.username || 'member') + ' · kuota ' + (isOwner() ? 'owner 50' : 'member 10') + '×/hari';
   }
-  renderQuota();
+  function renderQuota(){ quotaText.textContent = quotaSentence(); }
 
   var toast = document.getElementById('toast');
   var toastTimer = null;
@@ -1223,76 +1487,286 @@ body.light .login-error{color:#a93226}
     toast.textContent = msg;
     toast.classList.add('on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 3200);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 3400);
   }
 
-  var lockWrap = document.getElementById('lockWrap');
+  var authCard = document.getElementById('authCard');
+  var memberDash = document.getElementById('memberDash');
   var ownerDash = document.getElementById('ownerDash');
-  var ownerLoginForm = document.getElementById('ownerLoginForm');
-  var ownerUsername = document.getElementById('ownerUsername');
-  var ownerPass = document.getElementById('ownerPass');
-  var ownerLoginError = document.getElementById('ownerLoginError');
-  function setOwnerUI(){
-    lockWrap.style.display = ownerMode ? 'none' : 'block';
-    ownerDash.classList.toggle('on', ownerMode);
+  var authNotice = document.getElementById('authNotice');
+  var accountBtnLabel = document.getElementById('accountBtnLabel');
+  function showAuthNotice(msg){
+    authNotice.textContent = msg;
+    authNotice.hidden = !msg;
+  }
+  function renderAccountUI(){
     renderQuota();
-  }
-  function showLoginError(msg){
-    ownerLoginError.textContent = msg;
-    ownerLoginError.hidden = false;
-  }
-  [ownerUsername, ownerPass].forEach(function(el){
-    el.addEventListener('input', function(){ ownerLoginError.hidden = true; });
-  });
-  var OWNER_CREDENTIAL_HASH = '8bc9fbbd325d1c398b96b35b37f7c0877929cc43b3d0358ebf74f899488770dc';
-  function credentialHash(username, password){
-    if (!window.crypto || !crypto.subtle || !window.TextEncoder)
-      return Promise.reject(new Error('unsupported'));
-    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(username + ':' + password)).then(function(buf){
-      return Array.prototype.map.call(new Uint8Array(buf), function(b){
-        return ('0' + b.toString(16)).slice(-2);
-      }).join('');
-    });
-  }
-  ownerLoginForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    var username = ownerUsername.value.trim().toLowerCase();
-    var password = ownerPass.value;
-    if (!username || !password){
-      showLoginError('Isi username dan kata sandi terlebih dahulu.');
+    authCard.style.display = session ? 'none' : 'block';
+    memberDash.classList.toggle('on', !!session && !isOwner());
+    ownerDash.classList.toggle('on', isOwner());
+    document.getElementById('saveDesignBtn').style.display = isOwner() ? '' : 'none';
+    if (!session){
+      accountBtnLabel.textContent = 'Masuk';
       return;
     }
-    credentialHash(username, password).then(function(hash){
-      if (hash !== OWNER_CREDENTIAL_HASH){
-        ownerMode = false;
-        showLoginError('Username atau kata sandi salah. Periksa kembali, lalu coba masuk lagi.');
-        ownerPass.value = '';
-        ownerPass.focus();
-        return;
-      }
-      ownerMode = true;
-      try { window.localStorage.setItem(OWNER_SESSION_KEY, 'active'); } catch (err) {}
-      ownerLoginError.hidden = true;
-      ownerPass.value = '';
-      setOwnerUI();
-      showToast('Selamat datang di Ruang Kerja, Divianda');
-      window.scrollTo({top:0, behavior:'smooth'});
-    }).catch(function(){
-      showLoginError('Browser ini belum mendukung login owner. Coba gunakan browser terbaru, lalu masuk lagi.');
+    var label = session.name || ('@' + session.username);
+    if (session.quotaLeft !== null && session.quotaLeft !== undefined) label += ' · ' + session.quotaLeft + '×';
+    accountBtnLabel.textContent = label;
+    if (isOwner()){
+      document.getElementById('ownerQuotaText').textContent =
+        'Masuk sebagai owner @' + (session.username || 'divianda') + ' · ' + quotaSentence() + '.';
+    } else {
+      document.getElementById('memberName').textContent = session.name || 'Member by Divianda';
+      document.getElementById('memberUsername').textContent = '@' + (session.username || 'member') + ' · Member';
+      var limit = session.quotaLimit || 10;
+      document.getElementById('memberQuotaBig').textContent =
+        (session.quotaLeft !== null && session.quotaLeft !== undefined) ? session.quotaLeft : '—';
+      document.getElementById('memberQuotaText').textContent =
+        (session.quotaLeft !== null && session.quotaLeft !== undefined)
+          ? 'sisa dari ' + limit + '× generate hari ini untuk member'
+          : 'dari ' + limit + '× generate per hari untuk member — sisa kuota tampil setelah generate berikutnya';
+    }
+  }
+
+  /* tab Masuk / Daftar / Lupa kata sandi */
+  var authPanels = {
+    login: document.getElementById('authPanelLogin'),
+    register: document.getElementById('authPanelRegister'),
+    forgot: document.getElementById('authPanelForgot')
+  };
+  var authTabs = {
+    login: document.getElementById('authTabLogin'),
+    register: document.getElementById('authTabRegister')
+  };
+  function showAuthTab(name){
+    Object.keys(authPanels).forEach(function(k){ authPanels[k].hidden = k !== name; });
+    Object.keys(authTabs).forEach(function(k){
+      authTabs[k].classList.toggle('active', k === name);
+      authTabs[k].setAttribute('aria-selected', k === name ? 'true' : 'false');
+    });
+  }
+  authTabs.login.addEventListener('click', function(){ showAuthNotice(''); showAuthTab('login'); });
+  authTabs.register.addEventListener('click', function(){ showAuthNotice(''); showAuthTab('register'); });
+  document.querySelectorAll('[data-auth-go]').forEach(function(el){
+    el.addEventListener('click', function(){ showAuthNotice(''); showAuthTab(el.dataset.authGo); });
+  });
+  document.getElementById('accountBtn').addEventListener('click', function(){ goto('ruang'); });
+
+  function setFormError(id, msg){
+    var el = document.getElementById(id);
+    el.textContent = msg || '';
+    el.hidden = !msg;
+  }
+  ['loginForm','registerForm','forgotForm','resetForm'].forEach(function(formId){
+    document.getElementById(formId).addEventListener('input', function(){
+      setFormError(formId.replace('Form','Error'), '');
     });
   });
-  document.getElementById('ownerLogoutBtn').addEventListener('click', function(){
-    ownerMode = false;
-    try { window.localStorage.removeItem(OWNER_SESSION_KEY); } catch (err) {}
-    ownerPass.value = '';
-    ownerLoginError.hidden = true;
-    setOwnerUI();
-    showToast('Anda sudah keluar dari Ruang Kerja');
+  function setBusy(btnId, busy, busyText, idleText){
+    var btn = document.getElementById(btnId);
+    btn.disabled = busy;
+    btn.textContent = busy ? busyText : idleText;
+  }
+
+  /* POST ke server AI; error server diteruskan apa adanya */
+  function authPost(path, payload){
+    return fetch(AI_BASE + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.text().then(function(text){
+        var data = null;
+        try { data = JSON.parse(text); } catch (e) { /* bukan JSON */ }
+        if (!res.ok){
+          var msg = (data && (data.error || data.message)) ? String(data.error || data.message)
+            : 'Server membalas HTTP ' + res.status + (text ? ': ' + text.slice(0, 300) : '');
+          var err = new Error(msg);
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data || {};
+      });
+    }).catch(function(err){
+      if (err instanceof TypeError)
+        throw new Error('Tidak bisa terhubung ke server. Periksa koneksi internet Anda, lalu coba lagi.');
+      throw err;
+    });
+  }
+  function sessionFromResponse(data, fallbackUsername){
+    var user = (data && (data.user || data.account)) || {};
+    var token = data && (data.token || data.sessionToken || data.accessToken);
+    if (!token) return null;
+    var username = String(user.username || data.username || fallbackUsername || '').toLowerCase();
+    var roleRaw = String(user.role || data.role || (username === 'divianda' ? 'owner' : 'member')).toLowerCase();
+    var role = roleRaw === 'owner' ? 'owner' : 'member';
+    return {
+      token: String(token),
+      username: username,
+      name: user.name || data.name || username,
+      role: role,
+      quotaLeft: pickNumber(data.quotaLeft, user.quotaLeft),
+      quotaLimit: pickNumber(data.quotaLimit, data.quota, data.limit, user.quotaLimit, user.quota, user.limit) || quotaLimitFor(role),
+      quotaDate: todayKey()
+    };
+  }
+  function afterLogin(newSession){
+    session = newSession;
+    saveSession();
+    renderAccountUI();
+    showToast('Selamat datang, ' + (session.name || session.username));
+    if (pendingGenerate){
+      pendingGenerate = false;
+      goto('studio');
+      showToast('Sudah login — silakan tekan Generate Desain');
+    } else {
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+  }
+  function doLogout(){
+    clearSession();
+    pendingGenerate = false;
+    renderAccountUI();
+    showAuthTab('login');
+    showAuthNotice('');
+    showToast('Anda sudah keluar dari akun');
+  }
+  document.getElementById('ownerLogoutBtn').addEventListener('click', doLogout);
+  document.getElementById('memberLogoutBtn').addEventListener('click', doLogout);
+
+  function cleanUsername(v){ return v.trim().toLowerCase(); }
+  function validUsername(u){ return /^[a-z0-9_.-]{3,30}$/.test(u); }
+
+  /* --- login --- */
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var username = cleanUsername(document.getElementById('loginUsername').value);
+    var password = document.getElementById('loginPassword').value;
+    if (!username || !password){ setFormError('loginError', 'Isi username dan kata sandi terlebih dahulu.'); return; }
+    setFormError('loginError', ''); showAuthNotice('');
+    setBusy('loginBtn', true, 'Memproses masuk…', 'Masuk');
+    authPost('/auth/login', { username: username, password: password }).then(function(data){
+      var newSession = sessionFromResponse(data, username);
+      if (!newSession) throw new Error('Server tidak mengirim token sesi. Coba masuk lagi sebentar lagi.');
+      document.getElementById('loginPassword').value = '';
+      afterLogin(newSession);
+    }).catch(function(err){
+      setFormError('loginError', err.message);
+    }).then(function(){ setBusy('loginBtn', false, '', 'Masuk'); });
   });
-  setOwnerUI();
+
+  /* --- registrasi member --- */
+  var regBirthDate = document.getElementById('regBirthDate');
+  regBirthDate.max = new Date().toISOString().slice(0, 10);
+  document.getElementById('registerForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('regName').value.trim();
+    var birthPlace = document.getElementById('regBirthPlace').value.trim();
+    var birthDate = regBirthDate.value;
+    var wa = document.getElementById('regWa').value.trim();
+    var social = document.getElementById('regSocial').value.trim();
+    var username = cleanUsername(document.getElementById('regUsername').value);
+    var password = document.getElementById('regPassword').value;
+    var password2 = document.getElementById('regPassword2').value;
+    var securityQuestion = document.getElementById('regQuestion').value;
+    var securityAnswer = document.getElementById('regAnswer').value.trim();
+    var waDigits = wa.replace(/\D/g, '');
+    var fail = null;
+    if (!name) fail = 'Nama lengkap wajib diisi.';
+    else if (!birthPlace) fail = 'Tempat lahir wajib diisi.';
+    else if (!birthDate) fail = 'Tanggal lahir wajib diisi.';
+    else if (new Date(birthDate + 'T00:00:00') > new Date()) fail = 'Tanggal lahir tidak boleh di masa depan.';
+    else if (!wa || waDigits.length < 9 || waDigits.length > 15) fail = 'Nomor WA wajib diisi dengan nomor yang valid, mis. 081234567890.';
+    else if (!validUsername(username)) fail = 'Username harus 3–30 karakter: huruf kecil, angka, titik, garis bawah, atau strip, tanpa spasi.';
+    else if (password.length < 6) fail = 'Kata sandi minimal 6 karakter.';
+    else if (password !== password2) fail = 'Ulangi kata sandi tidak sama dengan kata sandi.';
+    else if (!securityQuestion) fail = 'Pilih pertanyaan keamanan terlebih dahulu.';
+    else if (!securityAnswer) fail = 'Jawaban pertanyaan keamanan wajib diisi.';
+    if (fail){ setFormError('registerError', fail); return; }
+    setFormError('registerError', ''); showAuthNotice('');
+    setBusy('registerBtn', true, 'Mendaftarkan akun…', 'Daftar Jadi Member');
+    authPost('/auth/register', {
+      name: name,
+      birthPlace: birthPlace,
+      birthDate: birthDate,
+      wa: wa,
+      social: social,
+      username: username,
+      password: password,
+      securityQuestion: securityQuestion,
+      securityAnswer: securityAnswer,
+      question: securityQuestion,
+      answer: securityAnswer
+    }).then(function(data){
+      var newSession = sessionFromResponse(data, username);
+      document.getElementById('regPassword').value = '';
+      document.getElementById('regPassword2').value = '';
+      if (newSession){ afterLogin(newSession); return; }
+      document.getElementById('loginUsername').value = username;
+      showAuthTab('login');
+      showAuthNotice((data && data.message) ? String(data.message)
+        : 'Akun member berhasil dibuat. Silakan masuk dengan username dan kata sandi yang baru Anda buat.');
+    }).catch(function(err){
+      setFormError('registerError', err.message);
+    }).then(function(){ setBusy('registerBtn', false, '', 'Daftar Jadi Member'); });
+  });
+
+  /* --- lupa kata sandi: pertanyaan keamanan --- */
+  var forgotUsernameValue = '';
+  document.getElementById('forgotForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var username = cleanUsername(document.getElementById('forgotUsername').value);
+    if (!username){ setFormError('forgotError', 'Isi username Anda terlebih dahulu.'); return; }
+    setFormError('forgotError', ''); showAuthNotice('');
+    setBusy('forgotBtn', true, 'Mengambil pertanyaan keamanan…', 'Tampilkan Pertanyaan Keamanan');
+    authPost('/auth/forgot', { username: username }).then(function(data){
+      var user = (data && (data.user || data.account)) || {};
+      var question = data && (data.securityQuestion || data.question || user.securityQuestion || user.question);
+      if (!question) throw new Error('Server tidak mengirim pertanyaan keamanan untuk username ini. Periksa kembali username Anda, atau hubungi owner via WhatsApp.');
+      forgotUsernameValue = username;
+      document.getElementById('forgotQuestionText').textContent = String(question);
+      document.getElementById('resetForm').hidden = false;
+      document.getElementById('resetAnswer').focus();
+    }).catch(function(err){
+      setFormError('forgotError', err.message);
+    }).then(function(){ setBusy('forgotBtn', false, '', 'Tampilkan Pertanyaan Keamanan'); });
+  });
+  document.getElementById('resetForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var answer = document.getElementById('resetAnswer').value.trim();
+    var newPassword = document.getElementById('resetPassword').value;
+    var newPassword2 = document.getElementById('resetPassword2').value;
+    if (!answer){ setFormError('resetError', 'Jawaban pertanyaan keamanan wajib diisi.'); return; }
+    if (newPassword.length < 6){ setFormError('resetError', 'Kata sandi baru minimal 6 karakter.'); return; }
+    if (newPassword !== newPassword2){ setFormError('resetError', 'Ulangi kata sandi baru tidak sama dengan kata sandi baru.'); return; }
+    setFormError('resetError', '');
+    setBusy('resetBtn', true, 'Menyimpan kata sandi baru…', 'Simpan Kata Sandi Baru');
+    authPost('/auth/reset', {
+      username: forgotUsernameValue,
+      answer: answer,
+      securityAnswer: answer,
+      newPassword: newPassword,
+      password: newPassword
+    }).then(function(data){
+      document.getElementById('resetAnswer').value = '';
+      document.getElementById('resetPassword').value = '';
+      document.getElementById('resetPassword2').value = '';
+      document.getElementById('resetForm').hidden = true;
+      document.getElementById('loginUsername').value = forgotUsernameValue;
+      showAuthTab('login');
+      showAuthNotice((data && data.message) ? String(data.message)
+        : 'Kata sandi berhasil diganti. Silakan masuk dengan kata sandi baru Anda.');
+    }).catch(function(err){
+      setFormError('resetError', err.message);
+    }).then(function(){ setBusy('resetBtn', false, '', 'Simpan Kata Sandi Baru'); });
+  });
+
+  renderAccountUI();
 
   var savedCount = 4;
   document.getElementById('saveDesignBtn').addEventListener('click', function(){
+    if (!isOwner()){ showToast('Simpan ke Ruang Kerja khusus akun owner'); return; }
     savedCount++;
     document.getElementById('statDesigns').textContent = savedCount;
     var card = document.createElement('article');
