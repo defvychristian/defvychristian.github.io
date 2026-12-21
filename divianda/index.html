@@ -265,6 +265,8 @@ footer{padding:26px 0 8px;text-align:center;color:var(--muted);font-size:12.5px;
 .account-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 15px;font-weight:800;font-size:13.5px;min-height:42px;max-width:190px}
 .account-pill svg{width:17px;height:17px;flex:none;color:var(--gold2)}
 .account-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.change-password{margin-top:16px}
+.change-password form{max-width:640px}
 .member-quota{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}
 .member-quota b{font-family:"Cormorant Garamond",serif;font-size:56px;color:var(--gold2);line-height:1}
 .member-quota span{font-size:13.5px;color:var(--muted);font-weight:700;line-height:1.5}
@@ -853,6 +855,32 @@ body.light .login-error{color:#a93226}
             <p class="sub" style="margin-bottom:0">Member yang sudah login dapat generate 10×/hari di Studio Divianda untuk membayangkan desain dari kain mereka, dan hanya melihat status akun + sisa kuotanya. Ruang kerja ini khusus Anda sebagai owner, dengan kuota 50×/hari — customer datang lewat etalase, lalu Anda layani penuh di sini.</p>
           </div>
         </div>
+      </div>
+
+      <div class="dash-panel change-password" id="changePasswordPanel" style="display:none">
+        <h3>Ganti Kata Sandi</h3>
+        <p class="sub">Isi kata sandi lama Anda, lalu buat kata sandi baru minimal 6 karakter. Kata sandi baru langsung berlaku untuk masuk berikutnya.</p>
+        <p class="auth-notice" id="changePasswordSuccess" role="status" hidden></p>
+        <form class="auth-form" id="changePasswordForm" novalidate>
+          <div class="owner-field">
+            <label for="cpCurrentPassword">Kata sandi lama</label>
+            <input id="cpCurrentPassword" type="password" placeholder="Kata sandi Anda saat ini" autocomplete="current-password">
+          </div>
+          <div class="field-grid">
+            <div class="owner-field">
+              <label for="cpNewPassword">Kata sandi baru</label>
+              <input id="cpNewPassword" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password">
+            </div>
+            <div class="owner-field">
+              <label for="cpNewPassword2">Ulangi kata sandi baru</label>
+              <input id="cpNewPassword2" type="password" placeholder="Ketik ulang kata sandi baru" autocomplete="new-password">
+            </div>
+          </div>
+          <p class="login-error" id="changePasswordError" role="alert" hidden></p>
+          <div>
+            <button class="btn btn-gold" id="changePasswordBtn" type="submit">Ganti Kata Sandi</button>
+          </div>
+        </form>
       </div>
     </section>
   </div>
@@ -1496,6 +1524,7 @@ body.light .login-error{color:#a93226}
     authCard.style.display = session ? 'none' : 'block';
     memberDash.classList.toggle('on', !!session && !isOwner());
     ownerDash.classList.toggle('on', isOwner());
+    document.getElementById('changePasswordPanel').style.display = session ? 'block' : 'none';
     document.getElementById('saveDesignBtn').style.display = isOwner() ? '' : 'none';
     if (!session){
       accountBtnLabel.textContent = 'Masuk';
@@ -1561,10 +1590,12 @@ body.light .login-error{color:#a93226}
   }
 
   /* POST ke server AI; error server diteruskan apa adanya */
-  function authPost(path, payload){
+  function authPost(path, payload, useToken){
+    var headers = { 'Content-Type': 'application/json' };
+    if (useToken && session && session.token) headers['Authorization'] = 'Bearer ' + session.token;
     return fetch(AI_BASE + path, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: headers,
       body: JSON.stringify(payload)
     }).then(function(res){
       return res.text().then(function(text){
@@ -1618,6 +1649,7 @@ body.light .login-error{color:#a93226}
   }
   function doLogout(){
     clearSession();
+    clearChangePasswordForm();
     pendingGenerate = false;
     renderAccountUI();
     showAuthTab('login');
@@ -1752,6 +1784,47 @@ body.light .login-error{color:#a93226}
     }).catch(function(err){
       setFormError('resetError', err.message);
     }).then(function(){ setBusy('resetBtn', false, '', 'Simpan Kata Sandi Baru'); });
+  });
+
+  /* --- ganti kata sandi (sudah login: member & owner) --- */
+  function clearChangePasswordForm(){
+    document.getElementById('cpCurrentPassword').value = '';
+    document.getElementById('cpNewPassword').value = '';
+    document.getElementById('cpNewPassword2').value = '';
+    setFormError('changePasswordError', '');
+    var ok = document.getElementById('changePasswordSuccess');
+    ok.textContent = '';
+    ok.hidden = true;
+  }
+  document.getElementById('changePasswordForm').addEventListener('input', function(){
+    setFormError('changePasswordError', '');
+    document.getElementById('changePasswordSuccess').hidden = true;
+  });
+  document.getElementById('changePasswordForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var currentPassword = document.getElementById('cpCurrentPassword').value;
+    var newPassword = document.getElementById('cpNewPassword').value;
+    var newPassword2 = document.getElementById('cpNewPassword2').value;
+    document.getElementById('changePasswordSuccess').hidden = true;
+    if (!session || !session.token){ setFormError('changePasswordError', 'Login dulu untuk mengganti kata sandi.'); return; }
+    if (!currentPassword){ setFormError('changePasswordError', 'Kata sandi lama wajib diisi.'); return; }
+    if (newPassword.length < 6){ setFormError('changePasswordError', 'Kata sandi baru minimal 6 karakter.'); return; }
+    if (newPassword !== newPassword2){ setFormError('changePasswordError', 'Ulangi kata sandi baru tidak sama dengan kata sandi baru.'); return; }
+    setFormError('changePasswordError', '');
+    setBusy('changePasswordBtn', true, 'Mengganti kata sandi…', 'Ganti Kata Sandi');
+    authPost('/auth/change-password', {
+      currentPassword: currentPassword,
+      newPassword: newPassword
+    }, true).then(function(){
+      clearChangePasswordForm();
+      var ok = document.getElementById('changePasswordSuccess');
+      ok.textContent = 'Kata sandi berhasil diganti';
+      ok.hidden = false;
+      showToast('Kata sandi berhasil diganti');
+    }).catch(function(err){
+      /* error dari server (mis. kata sandi lama salah) ditampilkan apa adanya */
+      setFormError('changePasswordError', err.message);
+    }).then(function(){ setBusy('changePasswordBtn', false, '', 'Ganti Kata Sandi'); });
   });
 
   renderAccountUI();
